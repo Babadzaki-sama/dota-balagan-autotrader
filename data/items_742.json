@@ -1,0 +1,2063 @@
+{
+  "collected": "2026-12-29",
+  "patch": "7.42",
+  "source": "https://www.fyba.app/dota2/items",
+  "comparison_742a": "https://dotacoach.gg/en/items",
+  "items": {
+    "Buckler": {
+      "source": "https://www.fyba.app/dota2/items/buckler",
+      "recipes": [
+        {
+          "parts": [
+            "Ring of Protection"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Headdress": {
+      "source": "https://www.fyba.app/dota2/items/headdress",
+      "recipes": [
+        {
+          "parts": [
+            "Ring of Regen"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Ring of Basilius": {
+      "source": "https://www.fyba.app/dota2/items/ring-of-basilius",
+      "recipes": [
+        {
+          "parts": [
+            "Sage's Mask"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Magic Wand": {
+      "source": "https://www.fyba.app/dota2/items/magic-wand",
+      "recipes": [
+        {
+          "parts": [
+            "Magic Stick",
+            "Iron Branch",
+            "Iron Branch"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Bracer": {
+      "source": "https://www.fyba.app/dota2/items/bracer",
+      "recipes": [
+        {
+          "parts": [
+            "Circlet",
+            "Gauntlets of Strength"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Null Talisman": {
+      "source": "https://www.fyba.app/dota2/items/null-talisman",
+      "recipes": [
+        {
+          "parts": [
+            "Circlet",
+            "Mantle of Intelligence"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Wraith Band": {
+      "source": "https://www.fyba.app/dota2/items/wraith-band",
+      "recipes": [
+        {
+          "parts": [
+            "Circlet",
+            "Slippers of Agility"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Soul Ring": {
+      "source": "https://www.fyba.app/dota2/items/soul-ring",
+      "recipes": [
+        {
+          "parts": [
+            "Ring of Protection",
+            "Gauntlets of Strength",
+            "Gauntlets of Strength"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Urn of Shadows": {
+      "source": "https://www.fyba.app/dota2/items/urn-of-shadows",
+      "recipes": [
+        {
+          "parts": [
+            "Sage's Mask",
+            "Ring of Protection",
+            "Circlet"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Orb of Corrosion": {
+      "source": "https://www.fyba.app/dota2/items/orb-of-corrosion",
+      "recipes": [
+        {
+          "parts": [
+            "Orb of Frost",
+            "Orb of Blight",
+            "Slippers of Agility",
+            "Slippers of Agility"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Tranquil Boots": {
+      "source": "https://www.fyba.app/dota2/items/tranquil-boots",
+      "recipes": [
+        {
+          "parts": [
+            "Boots of Speed",
+            "Wind Lace",
+            "Ring of Regen"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Bloodslinger": {
+      "source": "https://www.fyba.app/dota2/items/bloodslinger",
+      "recipes": [
+        {
+          "parts": [
+            "Sage's Mask",
+            "Mantle of Intelligence",
+            "Mantle of Intelligence",
+            "Blood Grenade"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Falcon Blade": {
+      "source": "https://www.fyba.app/dota2/items/falcon-blade",
+      "recipes": [
+        {
+          "parts": [
+            "Blades of Attack",
+            "Fluffy Hat",
+            "Sage's Mask"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Pavise": {
+      "source": "https://www.fyba.app/dota2/items/pavise",
+      "recipes": [
+        {
+          "parts": [
+            "Wizard Hat",
+            "Fluffy Hat",
+            "Ring of Protection"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Aghanim's Shard": {
+      "source": "https://www.fyba.app/dota2/items/aghanims-shard",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Perseverance": {
+      "source": "https://www.fyba.app/dota2/items/perseverance",
+      "recipes": [
+        {
+          "parts": [
+            "Ring of Health",
+            "Void Stone"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Power Treads": {
+      "source": "https://www.fyba.app/dota2/items/power-treads",
+      "recipes": [
+        {
+          "parts": [
+            "Boots of Speed",
+            "Gloves of Haste",
+            "Belt of Strength"
+          ],
+          "has_recipe": false
+        },
+        {
+          "parts": [
+            "Boots of Speed",
+            "Gloves of Haste",
+            "Band of Elvenskin"
+          ],
+          "has_recipe": false,
+          "source": "https://dotacoach.gg/en/items/power-treads",
+          "patch": "7.42a"
+        },
+        {
+          "parts": [
+            "Boots of Speed",
+            "Gloves of Haste",
+            "Robe of the Magi"
+          ],
+          "has_recipe": false,
+          "source": "https://dotacoach.gg/en/items/power-treads",
+          "patch": "7.42a"
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Phase Boots": {
+      "source": "https://www.fyba.app/dota2/items/phase-boots",
+      "recipes": [
+        {
+          "parts": [
+            "Boots of Speed",
+            "Chainmail",
+            "Blades of Attack"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Arcane Boots": {
+      "source": "https://www.fyba.app/dota2/items/arcane-boots",
+      "recipes": [
+        {
+          "parts": [
+            "Boots of Speed",
+            "Ring of Basilius",
+            "Wizard Hat"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Drum of Endurance": {
+      "source": "https://www.fyba.app/dota2/items/drum-of-endurance",
+      "recipes": [
+        {
+          "parts": [
+            "Headdress",
+            "Belt of Strength",
+            "Wind Lace"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Oblivion Staff": {
+      "source": "https://www.fyba.app/dota2/items/oblivion-staff",
+      "recipes": [
+        {
+          "parts": [
+            "Blitz Knuckles",
+            "Robe of the Magi",
+            "Sage's Mask"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Vanguard": {
+      "source": "https://www.fyba.app/dota2/items/vanguard",
+      "recipes": [
+        {
+          "parts": [
+            "Vitality Booster",
+            "Ring of Health"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Veil of Discord": {
+      "source": "https://www.fyba.app/dota2/items/veil-of-discord",
+      "recipes": [
+        {
+          "parts": [
+            "Voodoo Mask",
+            "Robe of the Magi",
+            "Fluffy Hat"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Essence Distiller": {
+      "source": "https://www.fyba.app/dota2/items/essence-distiller",
+      "recipes": [
+        {
+          "parts": [
+            "Urn of Shadows",
+            "Chainmail",
+            "Wizard Hat"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Mekansm": {
+      "source": "https://www.fyba.app/dota2/items/mekansm",
+      "recipes": [
+        {
+          "parts": [
+            "Headdress",
+            "Chainmail"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Mask of Madness": {
+      "source": "https://www.fyba.app/dota2/items/mask-of-madness",
+      "recipes": [
+        {
+          "parts": [
+            "Morbid Mask",
+            "Quarterstaff"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Crystalys": {
+      "source": "https://www.fyba.app/dota2/items/crystalys",
+      "recipes": [
+        {
+          "parts": [
+            "Claymore",
+            "Blades of Attack"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Dragon Lance": {
+      "source": "https://www.fyba.app/dota2/items/dragon-lance",
+      "recipes": [
+        {
+          "parts": [
+            "Blade of Alacrity",
+            "Belt of Strength"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Hyperstone": {
+      "source": "https://www.fyba.app/dota2/items/hyperstone",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Kaya": {
+      "source": "https://www.fyba.app/dota2/items/kaya",
+      "recipes": [
+        {
+          "parts": [
+            "Staff of Wizardry",
+            "Robe of the Magi"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Sange": {
+      "source": "https://www.fyba.app/dota2/items/sange",
+      "recipes": [
+        {
+          "parts": [
+            "Ogre Axe",
+            "Belt of Strength"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Yasha": {
+      "source": "https://www.fyba.app/dota2/items/yasha",
+      "recipes": [
+        {
+          "parts": [
+            "Blade of Alacrity",
+            "Band of Elvenskin"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Aether Lens": {
+      "source": "https://www.fyba.app/dota2/items/aether-lens",
+      "recipes": [
+        {
+          "parts": [
+            "Energy Booster",
+            "Void Stone"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Glimmer Cape": {
+      "source": "https://www.fyba.app/dota2/items/glimmer-cape",
+      "recipes": [
+        {
+          "parts": [
+            "Shadow Amulet",
+            "Shawl"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Demon Edge": {
+      "source": "https://www.fyba.app/dota2/items/demon-edge",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Force Staff": {
+      "source": "https://www.fyba.app/dota2/items/force-staff",
+      "recipes": [
+        {
+          "parts": [
+            "Staff of Wizardry",
+            "Fluffy Hat"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Hand of Midas": {
+      "source": "https://www.fyba.app/dota2/items/hand-of-midas",
+      "recipes": [
+        {
+          "parts": [
+            "Gloves of Haste"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Vladmir's Offering": {
+      "source": "https://www.fyba.app/dota2/items/vladmirs-offering",
+      "recipes": [
+        {
+          "parts": [
+            "Buckler",
+            "Ring of Basilius",
+            "Morbid Mask",
+            "Blades of Attack"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Blink Dagger": {
+      "source": "https://www.fyba.app/dota2/items/blink-dagger",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Holy Locket": {
+      "source": "https://www.fyba.app/dota2/items/holy-locket",
+      "recipes": [
+        {
+          "parts": [
+            "Magic Wand",
+            "Crown"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Rod of Atos": {
+      "source": "https://www.fyba.app/dota2/items/rod-of-atos",
+      "recipes": [
+        {
+          "parts": [
+            "Staff of Wizardry",
+            "Vitality Booster"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Blade Mail": {
+      "source": "https://www.fyba.app/dota2/items/blade-mail",
+      "recipes": [
+        {
+          "parts": [
+            "Broadsword",
+            "Splintmail"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Heaven's Halberd": {
+      "source": "https://www.fyba.app/dota2/items/heavens-halberd",
+      "recipes": [
+        {
+          "parts": [
+            "Ogre Axe",
+            "Helm of Iron Will"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Armlet of Mordiggian": {
+      "source": "https://www.fyba.app/dota2/items/armlet-of-mordiggian",
+      "recipes": [
+        {
+          "parts": [
+            "Helm of Iron Will",
+            "Gloves of Haste",
+            "Blades of Attack"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Boots of Travel": {
+      "source": "https://www.fyba.app/dota2/items/boots-of-travel",
+      "recipes": [
+        {
+          "parts": [
+            "Boots of Speed"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Diffusal Blade": {
+      "source": "https://www.fyba.app/dota2/items/diffusal-blade",
+      "recipes": [
+        {
+          "parts": [
+            "Blade of Alacrity",
+            "Robe of the Magi"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Helm of the Dominator": {
+      "source": "https://www.fyba.app/dota2/items/helm-of-the-dominator",
+      "recipes": [
+        {
+          "parts": [
+            "Helm of Iron Will",
+            "Crown"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Specialist's Array": {
+      "source": "https://www.fyba.app/dota2/items/specialists-array",
+      "recipes": [
+        {
+          "parts": [
+            "Blade of Alacrity",
+            "Broadsword"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Solar Crest": {
+      "source": "https://www.fyba.app/dota2/items/solar-crest",
+      "recipes": [
+        {
+          "parts": [
+            "Pavise",
+            "Chainmail",
+            "Wind Lace"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Consecrated Wraps": {
+      "source": "https://www.fyba.app/dota2/items/consecrated-wraps",
+      "recipes": [
+        {
+          "parts": [
+            "Vitality Booster",
+            "Shawl",
+            "Crown"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Eul's Scepter of Divinity": {
+      "source": "https://www.fyba.app/dota2/items/euls-scepter-of-divinity",
+      "recipes": [
+        {
+          "parts": [
+            "Staff of Wizardry",
+            "Void Stone",
+            "Wind Lace"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Phylactery": {
+      "source": "https://www.fyba.app/dota2/items/phylactery",
+      "recipes": [
+        {
+          "parts": [
+            "Perseverance",
+            "Diadem"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Echo Sabre": {
+      "source": "https://www.fyba.app/dota2/items/echo-sabre",
+      "recipes": [
+        {
+          "parts": [
+            "Ogre Axe",
+            "Broadsword",
+            "Void Stone"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Necronomicon": {
+      "source": "https://www.fyba.app/dota2/items/necronomicon",
+      "recipes": [
+        {
+          "parts": [
+            "Staff of Wizardry",
+            "Belt of Strength"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": false
+    },
+    "Spirit Vessel": {
+      "source": "https://www.fyba.app/dota2/items/spirit-vessel",
+      "recipes": [
+        {
+          "parts": [
+            "Urn of Shadows",
+            "Diadem"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Meteor Hammer": {
+      "source": "https://www.fyba.app/dota2/items/meteor-hammer",
+      "recipes": [
+        {
+          "parts": [
+            "Kaya",
+            "Crown"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Witch Blade": {
+      "source": "https://www.fyba.app/dota2/items/witch-blade",
+      "recipes": [
+        {
+          "parts": [
+            "Oblivion Staff",
+            "Chainmail"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Eaglesong": {
+      "source": "https://www.fyba.app/dota2/items/eaglesong",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Mystic Staff": {
+      "source": "https://www.fyba.app/dota2/items/mystic-staff",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Reaver": {
+      "source": "https://www.fyba.app/dota2/items/reaver",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Ultimate Orb": {
+      "source": "https://www.fyba.app/dota2/items/ultimate-orb",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Skull Basher": {
+      "source": "https://www.fyba.app/dota2/items/skull-basher",
+      "recipes": [
+        {
+          "parts": [
+            "Mithril Hammer",
+            "Belt of Strength"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Maelstrom": {
+      "source": "https://www.fyba.app/dota2/items/maelstrom",
+      "recipes": [
+        {
+          "parts": [
+            "Mithril Hammer",
+            "Gloves of Haste"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Aeon Disk": {
+      "source": "https://www.fyba.app/dota2/items/aeon-disk",
+      "recipes": [
+        {
+          "parts": [
+            "Vitality Booster",
+            "Energy Booster"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Dagon": {
+      "source": "https://www.fyba.app/dota2/items/dagon",
+      "recipes": [
+        {
+          "parts": [
+            "Point Booster",
+            "Crown",
+            "Wizard Hat"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Soul Booster": {
+      "source": "https://www.fyba.app/dota2/items/soul-booster",
+      "recipes": [
+        {
+          "parts": [
+            "Point Booster",
+            "Vitality Booster",
+            "Energy Booster"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Mage Slayer": {
+      "source": "https://www.fyba.app/dota2/items/mage-slayer",
+      "recipes": [
+        {
+          "parts": [
+            "Perseverance",
+            "Cloak",
+            "Blades of Attack",
+            "Orb of Venom"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Shadow Blade": {
+      "source": "https://www.fyba.app/dota2/items/shadow-blade",
+      "recipes": [
+        {
+          "parts": [
+            "Claymore",
+            "Blitz Knuckles",
+            "Shadow Amulet"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Orchid Malevolence": {
+      "source": "https://www.fyba.app/dota2/items/orchid-malevolence",
+      "recipes": [
+        {
+          "parts": [
+            "Oblivion Staff",
+            "Claymore"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Sacred Relic": {
+      "source": "https://www.fyba.app/dota2/items/sacred-relic",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Desolator": {
+      "source": "https://www.fyba.app/dota2/items/desolator",
+      "recipes": [
+        {
+          "parts": [
+            "Mithril Hammer",
+            "Mithril Hammer",
+            "Orb of Blight"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Crimson Guard": {
+      "source": "https://www.fyba.app/dota2/items/crimson-guard",
+      "recipes": [
+        {
+          "parts": [
+            "Vanguard",
+            "Buckler",
+            "Helm of Iron Will"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Pipe of Insight": {
+      "source": "https://www.fyba.app/dota2/items/pipe-of-insight",
+      "recipes": [
+        {
+          "parts": [
+            "Ring of Tarrasque",
+            "Cloak",
+            "Shawl"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Ristul's Devotion": {
+      "source": "https://www.fyba.app/dota2/items/ristuls-devotion",
+      "recipes": [
+        {
+          "parts": [
+            "Vladmir's Offering",
+            "Splintmail",
+            "Voodoo Mask"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Wraith Pact": {
+      "source": "https://www.fyba.app/dota2/items/wraith-pact",
+      "recipes": [
+        {
+          "parts": [
+            "Vladmir's Offering",
+            "Point Booster"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": false
+    },
+    "Lotus Orb": {
+      "source": "https://www.fyba.app/dota2/items/lotus-orb",
+      "recipes": [
+        {
+          "parts": [
+            "Perseverance",
+            "Platemail",
+            "Energy Booster"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Battle Fury": {
+      "source": "https://www.fyba.app/dota2/items/battle-fury",
+      "recipes": [
+        {
+          "parts": [
+            "Perseverance",
+            "Broadsword",
+            "Broadsword",
+            "Quelling Blade"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Eternal Shroud": {
+      "source": "https://www.fyba.app/dota2/items/eternal-shroud",
+      "recipes": [
+        {
+          "parts": [
+            "Cloak",
+            "Ogre Axe",
+            "Vitality Booster"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": false
+    },
+    "Kaya and Sange": {
+      "source": "https://www.fyba.app/dota2/items/kaya-and-sange",
+      "recipes": [
+        {
+          "parts": [
+            "Kaya",
+            "Sange"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Sange and Yasha": {
+      "source": "https://www.fyba.app/dota2/items/sange-and-yasha",
+      "recipes": [
+        {
+          "parts": [
+            "Sange",
+            "Yasha"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Yasha and Kaya": {
+      "source": "https://www.fyba.app/dota2/items/yasha-and-kaya",
+      "recipes": [
+        {
+          "parts": [
+            "Yasha",
+            "Kaya"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Black King Bar": {
+      "source": "https://www.fyba.app/dota2/items/black-king-bar",
+      "recipes": [
+        {
+          "parts": [
+            "Mithril Hammer",
+            "Ogre Axe"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Aghanim's Scepter": {
+      "source": "https://www.fyba.app/dota2/items/aghanims-scepter",
+      "recipes": [
+        {
+          "parts": [
+            "Point Booster",
+            "Staff of Wizardry",
+            "Ogre Axe",
+            "Blade of Alacrity"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Boots of Bearing": {
+      "source": "https://www.fyba.app/dota2/items/boots-of-bearing",
+      "recipes": [
+        {
+          "parts": [
+            "Tranquil Boots",
+            "Drum of Endurance",
+            "Ring of Tarrasque"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Guardian Greaves": {
+      "source": "https://www.fyba.app/dota2/items/guardian-greaves",
+      "recipes": [
+        {
+          "parts": [
+            "Arcane Boots",
+            "Mekansm"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Nullifier": {
+      "source": "https://www.fyba.app/dota2/items/nullifier",
+      "recipes": [
+        {
+          "parts": [
+            "Sacred Relic",
+            "Splintmail"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Boots of Travel 2": {
+      "source": "https://www.fyba.app/dota2/items/boots-of-travel-2",
+      "recipes": [
+        {
+          "parts": [
+            "Boots of Travel"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Shiva's Guard": {
+      "source": "https://www.fyba.app/dota2/items/shivas-guard",
+      "recipes": [
+        {
+          "parts": [
+            "Platemail",
+            "Splintmail",
+            "Chasm Stone"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Hurricane Pike": {
+      "source": "https://www.fyba.app/dota2/items/hurricane-pike",
+      "recipes": [
+        {
+          "parts": [
+            "Force Staff",
+            "Dragon Lance"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Manta Style": {
+      "source": "https://www.fyba.app/dota2/items/manta-style",
+      "recipes": [
+        {
+          "parts": [
+            "Yasha",
+            "Diadem"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Gleipnir": {
+      "source": "https://www.fyba.app/dota2/items/gleipnir",
+      "recipes": [
+        {
+          "parts": [
+            "Rod of Atos",
+            "Point Booster",
+            "Chasm Stone"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Bloodstone": {
+      "source": "https://www.fyba.app/dota2/items/bloodstone",
+      "recipes": [
+        {
+          "parts": [
+            "Veil of Discord",
+            "Soul Booster"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Harpoon": {
+      "source": "https://www.fyba.app/dota2/items/harpoon",
+      "recipes": [
+        {
+          "parts": [
+            "Echo Sabre",
+            "Dragon Lance"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Radiance": {
+      "source": "https://www.fyba.app/dota2/items/radiance",
+      "recipes": [
+        {
+          "parts": [
+            "Sacred Relic",
+            "Talisman of Evasion"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Crella's Crozier": {
+      "source": "https://www.fyba.app/dota2/items/crellas-crozier",
+      "recipes": [
+        {
+          "parts": [
+            "Ghost Scepter",
+            "Soul Booster"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Linken's Sphere": {
+      "source": "https://www.fyba.app/dota2/items/linkens-sphere",
+      "recipes": [
+        {
+          "parts": [
+            "Perseverance",
+            "Ultimate Orb"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Butterfly": {
+      "source": "https://www.fyba.app/dota2/items/butterfly",
+      "recipes": [
+        {
+          "parts": [
+            "Eaglesong",
+            "Talisman of Evasion",
+            "Quarterstaff"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Monkey King Bar": {
+      "source": "https://www.fyba.app/dota2/items/monkey-king-bar",
+      "recipes": [
+        {
+          "parts": [
+            "Demon Edge",
+            "Blitz Knuckles",
+            "Quarterstaff"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Refresher Orb": {
+      "source": "https://www.fyba.app/dota2/items/refresher-orb",
+      "recipes": [
+        {
+          "parts": [
+            "Ring of Tarrasque",
+            "Tiara of Selemene"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Satanic": {
+      "source": "https://www.fyba.app/dota2/items/satanic",
+      "recipes": [
+        {
+          "parts": [
+            "Reaver",
+            "Claymore",
+            "Morbid Mask"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Octarine Core": {
+      "source": "https://www.fyba.app/dota2/items/octarine-core",
+      "recipes": [
+        {
+          "parts": [
+            "Soul Booster",
+            "Tiara of Selemene"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Assault Cuirass": {
+      "source": "https://www.fyba.app/dota2/items/assault-cuirass",
+      "recipes": [
+        {
+          "parts": [
+            "Buckler",
+            "Hyperstone",
+            "Platemail"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Daedalus": {
+      "source": "https://www.fyba.app/dota2/items/daedalus",
+      "recipes": [
+        {
+          "parts": [
+            "Crystalys",
+            "Demon Edge"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Ethereal Blade": {
+      "source": "https://www.fyba.app/dota2/items/ethereal-blade",
+      "recipes": [
+        {
+          "parts": [
+            "Ultimate Orb",
+            "Ghost Scepter"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Scythe of Vyse": {
+      "source": "https://www.fyba.app/dota2/items/scythe-of-vyse",
+      "recipes": [
+        {
+          "parts": [
+            "Mystic Staff",
+            "Tiara of Selemene"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Heart of Tarrasque": {
+      "source": "https://www.fyba.app/dota2/items/heart-of-tarrasque",
+      "recipes": [
+        {
+          "parts": [
+            "Reaver",
+            "Ring of Tarrasque"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Caduceus": {
+      "source": "https://www.fyba.app/dota2/items/caduceus",
+      "recipes": [
+        {
+          "parts": [
+            "Force Staff",
+            "Phylactery"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Mjollnir": {
+      "source": "https://www.fyba.app/dota2/items/mjollnir",
+      "recipes": [
+        {
+          "parts": [
+            "Maelstrom",
+            "Hyperstone"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Divine Rapier": {
+      "source": "https://www.fyba.app/dota2/items/divine-rapier",
+      "recipes": [
+        {
+          "parts": [
+            "Sacred Relic",
+            "Demon Edge"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Khanda": {
+      "source": "https://www.fyba.app/dota2/items/khanda",
+      "recipes": [
+        {
+          "parts": [
+            "Phylactery",
+            "Soul Booster"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": false
+    },
+    "caster_rapier": {
+      "source": "https://www.fyba.app/dota2/items/caster-rapier",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Helm of the Overlord": {
+      "source": "https://www.fyba.app/dota2/items/helm-of-the-overlord",
+      "recipes": [
+        {
+          "parts": [
+            "Helm of the Dominator",
+            "Ultimate Orb"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": false
+    },
+    "Silver Edge": {
+      "source": "https://www.fyba.app/dota2/items/silver-edge",
+      "recipes": [
+        {
+          "parts": [
+            "Shadow Blade",
+            "Demon Edge"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Aghanim's Blessing": {
+      "source": "https://www.fyba.app/dota2/items/aghanims-blessing",
+      "recipes": [
+        {
+          "parts": [
+            "Aghanim's Scepter"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Aghanim's Blessing - Roshan": {
+      "source": "https://www.fyba.app/dota2/items/aghanims-blessing-roshan",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Eye of Skadi": {
+      "source": "https://www.fyba.app/dota2/items/eye-of-skadi",
+      "recipes": [
+        {
+          "parts": [
+            "Ultimate Orb",
+            "Ultimate Orb",
+            "Orb of Frost"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Hydra's Breath": {
+      "source": "https://www.fyba.app/dota2/items/hydras-breath",
+      "recipes": [
+        {
+          "parts": [
+            "Specialist's Array",
+            "Dragon Lance",
+            "Orb of Venom"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Sabatons of Mordiggian": {
+      "source": "https://www.fyba.app/dota2/items/sabatons-of-mordiggian",
+      "recipes": [
+        {
+          "parts": [
+            "Phase Boots",
+            "Armlet of Mordiggian"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Parasma": {
+      "source": "https://www.fyba.app/dota2/items/parasma",
+      "recipes": [
+        {
+          "parts": [
+            "Witch Blade",
+            "Mystic Staff"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Skypiercer": {
+      "source": "https://www.fyba.app/dota2/items/skypiercer",
+      "recipes": [
+        {
+          "parts": [
+            "Heaven's Halberd",
+            "Sange",
+            "Talisman of Evasion"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Starforge": {
+      "source": "https://www.fyba.app/dota2/items/starforge",
+      "recipes": [
+        {
+          "parts": [
+            "Meteor Hammer",
+            "Ultimate Orb"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Trident": {
+      "source": "https://www.fyba.app/dota2/items/trident",
+      "recipes": [
+        {
+          "parts": [
+            "Kaya",
+            "Sange",
+            "Yasha"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": false
+    },
+    "Disperser": {
+      "source": "https://www.fyba.app/dota2/items/disperser",
+      "recipes": [
+        {
+          "parts": [
+            "Diffusal Blade",
+            "Eaglesong"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Abyssal Blade": {
+      "source": "https://www.fyba.app/dota2/items/abyssal-blade",
+      "recipes": [
+        {
+          "parts": [
+            "Skull Basher",
+            "Dragon Lance"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Bloodthorn": {
+      "source": "https://www.fyba.app/dota2/items/bloodthorn",
+      "recipes": [
+        {
+          "parts": [
+            "Orchid Malevolence",
+            "Oblivion Staff"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Arcane Blink": {
+      "source": "https://www.fyba.app/dota2/items/arcane-blink",
+      "recipes": [
+        {
+          "parts": [
+            "Blink Dagger",
+            "Mystic Staff"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Overwhelming Blink": {
+      "source": "https://www.fyba.app/dota2/items/overwhelming-blink",
+      "recipes": [
+        {
+          "parts": [
+            "Blink Dagger",
+            "Reaver"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Swift Blink": {
+      "source": "https://www.fyba.app/dota2/items/swift-blink",
+      "recipes": [
+        {
+          "parts": [
+            "Blink Dagger",
+            "Eaglesong"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Wind Waker": {
+      "source": "https://www.fyba.app/dota2/items/wind-waker",
+      "recipes": [
+        {
+          "parts": [
+            "Eul's Scepter of Divinity",
+            "Mystic Staff"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    },
+    "Quelling Blade": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Stout Shield": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Gauntlets of Strength": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Mantle of Intelligence": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Slippers of Agility": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Circlet": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Ring of Protection": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Ring of Regen": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Sage's Mask": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Magic Stick": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Infused Raindrops": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Wind Lace": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Fluffy Hat": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Wizard Hat": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Orb of Blight": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Orb of Frost": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Orb of Venom": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Band of Elvenskin": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Belt of Strength": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Blades of Attack": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Crown": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Gloves of Haste": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Robe of the Magi": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Shawl": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Boots of Speed": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Chainmail": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Voodoo Mask": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Bottle": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Ring of Health": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Void Stone": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Energy Booster": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Chasm Stone": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Cloak": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Gem of True Sight": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Javelin": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Morbid Mask": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Quarterstaff": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Shadow Amulet": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Splintmail": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Helm of Iron Will": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Blade of Alacrity": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Blitz Knuckles": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Broadsword": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Diadem": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Ogre Axe": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Pocket Roshan": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Staff of Wizardry": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Vitality Booster": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Cornucopia": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Point Booster": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Talisman of Evasion": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Claymore": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Aghanim's Shard - Consumable": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Platemail": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Ghost Scepter": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Mithril Hammer": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Ring of Tarrasque": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Tiara of Selemene": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Observer Ward": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Block of Cheese": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Tango (Shared)": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Animal Courier": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Blood Grenade": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Observer and Sentry Wards": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Sentry Ward": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Smoke of Deceit": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Iron Branch": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Clarity": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Enchanted Mango": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Faerie Fire": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Tome of Knowledge": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Dust of Appearance": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Tango": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Flying Courier": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Healing Salve": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Town Portal Scroll": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": true
+    },
+    "Cheese": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Refresher Shard": {
+      "source": "https://www.fyba.app/dota2/items",
+      "recipes": [],
+      "listed_by_dotacoach_742a": false
+    },
+    "Moon Shard": {
+      "source": "https://www.fyba.app/dota2/items/moon-shard",
+      "recipes": [
+        {
+          "parts": [
+            "Hyperstone",
+            "Hyperstone"
+          ],
+          "has_recipe": false
+        }
+      ],
+      "listed_by_dotacoach_742a": true
+    }
+  }
+}

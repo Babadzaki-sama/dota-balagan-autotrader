@@ -1,0 +1,502 @@
+{
+  "collected": "2026-12-29",
+  "mode": "Midway of Madness",
+  "sources": [
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=3853959213",
+    "https://midwaymadness.org/antiques",
+    "https://statsdota.com/en/events/balagan-bezumiya/items"
+  ],
+  "antiques": {
+    "Spell Prism": {
+      "recipes": [
+        {
+          "parts": [
+            "Quickening Charm",
+            "Ultimate Orb"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Timeless Relic": {
+      "recipes": [
+        {
+          "parts": [
+            "Fairy's Trinket",
+            "Mystic Staff"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Telescope": {
+      "recipes": [
+        {
+          "parts": [
+            "Keen Optic",
+            "Aether Lens",
+            "Ultimate Orb"
+          ],
+          "has_recipe": false
+        }
+      ]
+    },
+    "Wand of the Brine": {
+      "recipes": [
+        {
+          "parts": [
+            "Mystic Staff",
+            "Kaya"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Force Boots": {
+      "recipes": [
+        {
+          "parts": [
+            "Boots of Speed",
+            "Force Staff",
+            "Aether Lens"
+          ],
+          "has_recipe": false
+        }
+      ]
+    },
+    "Trickster Cloak": {
+      "recipes": [
+        {
+          "parts": [
+            "Solar Crest",
+            "Glimmer Cape"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Devil's Will": {
+      "recipes": [
+        {
+          "parts": [
+            "Dagon (level 5)"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Book of the Dead": {
+      "recipes": [
+        {
+          "parts": [
+            "Necronomicon (level 3)"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Arcanist's Armor": {
+      "recipes": [
+        {
+          "parts": [
+            "Consecrated Wraps",
+            "Pipe of Insight",
+            "Buckler"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Giant's Ring": {
+      "recipes": [
+        {
+          "parts": [
+            "Ring of Health",
+            "Reaver",
+            "Ogre Axe"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Minotaur Horn": {
+      "recipes": [
+        {
+          "parts": [
+            "Sange",
+            "Vanguard",
+            "Wind Lace"
+          ],
+          "has_recipe": false
+        }
+      ]
+    },
+    "Havoc Hammer": {
+      "recipes": [
+        {
+          "parts": [
+            "Reaver",
+            "Chasm Stone",
+            "Mithril Hammer"
+          ],
+          "has_recipe": false
+        }
+      ]
+    },
+    "Paladin Sword": {
+      "recipes": [
+        {
+          "parts": [
+            "Sange",
+            "Vampire Fangs"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Vermillion Robe": {
+      "recipes": [
+        {
+          "parts": [
+            "Radiance",
+            "Crimson Guard"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Elven Tunic": {
+      "recipes": [
+        {
+          "parts": [
+            "Pelt of the Old Wolf",
+            "Hyperstone",
+            "Talisman of Evasion"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Slippers of the Abyss": {
+      "recipes": [
+        {
+          "parts": [
+            "Phase Boots",
+            "Mask of Madness",
+            "Talisman of Evasion"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Penta-Edged Sword": {
+      "recipes": [
+        {
+          "parts": [
+            "Broom Handle",
+            "Broadsword",
+            "Sacred Relic"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Watcher's Gaze": {
+      "recipes": [
+        {
+          "parts": [
+            "Desolator",
+            "Helm of Iron Will"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Prince's Knife": {
+      "recipes": [
+        {
+          "parts": [
+            "Falcon Blade",
+            "Mage Slayer"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Khanda": {
+      "recipes": [
+        {
+          "parts": [
+            "Phylactery",
+            "Crystalys"
+          ],
+          "has_recipe": false
+        }
+      ]
+    },
+    "Ballista": {
+      "recipes": [
+        {
+          "parts": [
+            "Enchanted Quiver",
+            "Dragon Lance"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Vindicator's Axe": {
+      "recipes": [
+        {
+          "parts": [
+            "Mask of Madness",
+            "Demon Edge",
+            "Yasha"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Vambrace": {
+      "recipes": [
+        {
+          "parts": [
+            "Bracer",
+            "Bracer"
+          ],
+          "has_recipe": true
+        },
+        {
+          "parts": [
+            "Wraith Band",
+            "Wraith Band"
+          ],
+          "has_recipe": true
+        },
+        {
+          "parts": [
+            "Null Talisman",
+            "Null Talisman"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Treads of Ermacor": {
+      "recipes": [
+        {
+          "parts": [
+            "Power Treads",
+            "Vambrace"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Apex": {
+      "recipes": [
+        {
+          "parts": [
+            "Vambrace",
+            "Reaver"
+          ],
+          "has_recipe": true
+        },
+        {
+          "parts": [
+            "Vambrace",
+            "Mystic Staff"
+          ],
+          "has_recipe": true
+        },
+        {
+          "parts": [
+            "Vambrace",
+            "Eaglesong"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Trident": {
+      "recipes": [
+        {
+          "parts": [
+            "Kaya",
+            "Sange",
+            "Yasha"
+          ],
+          "has_recipe": true
+        },
+        {
+          "parts": [
+            "Kaya and Sange",
+            "Yasha"
+          ],
+          "has_recipe": true
+        },
+        {
+          "parts": [
+            "Sange and Yasha",
+            "Kaya"
+          ],
+          "has_recipe": true
+        },
+        {
+          "parts": [
+            "Yasha and Kaya",
+            "Sange"
+          ],
+          "has_recipe": true
+        }
+      ]
+    }
+  },
+  "intermediates": {
+    "Quickening Charm": {
+      "recipes": [
+        {
+          "parts": [
+            "Perseverance"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Fairy's Trinket": {
+      "recipes": [
+        {
+          "parts": [
+            "Fluffy Hat",
+            "Mantle of Intelligence"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Keen Optic": {
+      "recipes": [
+        {
+          "parts": [
+            "Sage's Mask",
+            "Mantle of Intelligence"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Vampire Fangs": {
+      "recipes": [
+        {
+          "parts": [
+            "Morbid Mask",
+            "Voodoo Mask"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Pelt of the Old Wolf": {
+      "recipes": [
+        {
+          "parts": [
+            "Wind Lace",
+            "Ring of Protection",
+            "Talisman of Evasion"
+          ],
+          "has_recipe": false
+        }
+      ]
+    },
+    "Broom Handle": {
+      "recipes": [
+        {
+          "parts": [
+            "Ring of Protection",
+            "Quelling Blade"
+          ],
+          "has_recipe": true
+        }
+      ]
+    },
+    "Enchanted Quiver": {
+      "recipes": [
+        {
+          "parts": [
+            "Broadsword",
+            "Staff of Wizardry"
+          ],
+          "has_recipe": true
+        }
+      ]
+    }
+  },
+  "level_upgrades": {
+    "Necronomicon (level 2)": {
+      "recipes": [
+        {
+          "parts": [
+            "Necronomicon"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "inferred": true
+    },
+    "Necronomicon (level 3)": {
+      "recipes": [
+        {
+          "parts": [
+            "Necronomicon (level 2)"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "inferred": true
+    },
+    "Dagon (level 2)": {
+      "recipes": [
+        {
+          "parts": [
+            "Dagon"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "inferred": true
+    },
+    "Dagon (level 3)": {
+      "recipes": [
+        {
+          "parts": [
+            "Dagon (level 2)"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "inferred": true
+    },
+    "Dagon (level 4)": {
+      "recipes": [
+        {
+          "parts": [
+            "Dagon (level 3)"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "inferred": true
+    },
+    "Dagon (level 5)": {
+      "recipes": [
+        {
+          "parts": [
+            "Dagon (level 4)"
+          ],
+          "has_recipe": true
+        }
+      ],
+      "inferred": true
+    }
+  }
+}
