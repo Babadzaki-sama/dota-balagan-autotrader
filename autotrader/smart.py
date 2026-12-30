@@ -1,0 +1,328 @@
+"""F7. Carry locked components across rolls, only selling tracked purchases."""
+from dataclasses import replace
+from time import monotonic
+
+import numpy as np
+
+from .catalog import EVENT, key
+from .inventory import sale_order
+from .play import (Live, Stop, FrameNotReady, changed_slots, inventory_offset,
+                   matches_repricing, new_slots, personal_slots, personal_recipes)
+from .smart_plan import Held, assign_slots, keep_slots, plans, read_column, received_scroll
+from .vision import CENTERS, icon
+
+RELICS = frozenset(key(name) for group in ("antiques", "intermediates") for name in EVENT[group])
+
+
+class SmartBuyer(Live):
+    def read_when_ready(self, label, slots, read, *, retry_delay=None):
+        # Bound retries of a delayed HUD, especially when a lock did not take.
+        deadline = monotonic() + 3
+        def bounded():
+            try:
+                return read()
+            except FrameNotReady as exc:
+                if monotonic() >= deadline:
+                    raise Stop(f"F7 • {exc}. Проверьте ячейки {sorted(slots)}") from exc
+                raise
+        return super().read_when_ready(label, slots, bounded, retry_delay=retry_delay)
+
+    def columns(self, a, reading, allowed):
+        result = []
+        for i, offer in enumerate(reading.offers):
+            if not allowed[i] or offer.pinned is not False or not offer.enabled:
+                continue
+            x = CENTERS[i]
+            strip = a[281:848, x-123:x+123]
+            cached = self.row_cache.get(i)
+            if cached and cached[0] == offer and np.array_equal(strip, cached[1]):
+                c = cached[2]
+            else:
+                c = read_column(a, i, offer)
+                self.row_cache[i] = (offer, strip.copy(), c)
+            if c is not None:
+                result.append(c)
+        return result
+
+    def lock(self, slot):
+        part = self.stock[slot]
+        if part.locked:
+            return
+        if slot in self.baseline_slots or not part.names:
+            raise Stop("F7 • нельзя блокировать личную ячейку или свиток")
+        self.menu(slot, "lock")
+        # This command only inspects the reverse menu entry and closes the menu.
+        self.menu(slot, "unlock")
+        self.stock[slot] = replace(part, locked=True)
+
+    def show_stock(self):
+        self.report("purchased", frozenset(self.stock))
+
+    def active_columns(self, reading, allowed, deferred):
+        receipts = {part.scroll for part in self.stock.values() if part.scroll}
+        active = []
+        for i, offer in enumerate(reading.offers):
+            name = key(offer.name)
+            if name and offer.price >= 0 and (deferred.get(i) != name or offer.price > 0):
+                deferred.pop(i, None)
+            # The game may move a completed offer to a different column. Only
+            # suppress a free recipe there if this session already bought it.
+            complete = (offer.price == 0 and name in receipts
+                        and offer.owned_count == offer.parts and offer.parts > 0)
+            active.append(allowed[i] and i not in deferred and not complete)
+        return active
+
+    def next_frame(self, previous, expected, retained, *, optional=None, selling=(), confirmed_locks=()):
+        a, now = self.frame()
+        actual = new_slots(self.baseline, a, self.baseline_slots)
+        if actual - expected - set(selling):
+            raise Stop(f"F7 • вне плана заняты ячейки {sorted(actual-expected)}")
+        remaining = actual.intersection(selling)
+        if expected-actual and (optional is None or expected-actual != {optional}):
+            raise FrameNotReady(f"Жду ячейки {sorted(expected-actual)}")
+        if retained or remaining:
+            changed = changed_slots(previous, a, confirmed_locks=confirmed_locks) & (retained | remaining)
+            if changed:
+                # A tooltip or a fading HUD overlay may cover a retained icon
+                # on the first frame. Only retry the observation, never a click.
+                raise FrameNotReady(f"Изменились иконки сохранённых компонентов в ячейках {sorted(changed)}")
+        return a, now, actual
+
+    def buy(self, a, before, plan):
+        col = plan.column
+        i, slots = col.index, plan.slots
+        x, item = CENTERS[i], before.offers[i]
+        previous = set(self.stock)
+        if item.is_shard:
+            self.report("target", i)
+            return self.trade_shard(a, before, i, self.baseline_slots | previous)
+        expected = previous.union(slots)
+        if len(expected) != len(previous)+len(slots) or expected & self.baseline_slots:
+            raise Stop("F7 • пересечение с занятыми ячейками")
+        self.report("target", i)
+        self.report("log", f"F7 • столбец {i+1} • {item.name} • цена {item.price}")
+        for slot in plan.locks:
+            self.lock(slot)
+        missing = col.missing
+        parts = slots if item.recipe_owned else slots[:-1]
+        prior = a
+        for pos, seed in enumerate(plan.seeds):
+            if pos:
+                # Buying a part can move the next row. Refresh only for multi-lock builds.
+                def updated_row():
+                    screen, state = self.frame()
+                    current = state.offers[i]
+                    if current.name != item.name or current.pinned is not False:
+                        raise Stop("F7 • столбец изменился во время блокировки")
+                    visible = read_column(screen, i, current)
+                    if visible and current.owned_count == item.owned_count + pos:
+                        for row in visible.rows:
+                            if row.name == seed.name and not row.owned:
+                                return screen, row
+                    raise FrameNotReady("Жду следующую часть для блокировки")
+                prior, seed = self.read_when_ready(item.name, slots, updated_row)
+            slot = parts[0]
+            self.report("log", f"F7 • часть {seed.name} → ячейка {slot}")
+            self.click((x, seed.y))
+            self.verify_new(prior, self.baseline_slots | set(self.stock), {slot},
+                            confirmed_locks=plan.locks if pos == 0 else ())
+            self.stock[slot] = Held(frozenset([seed.name]))
+            self.show_stock()
+            self.lock(slot)
+            missing[seed.name] -= 1
+            parts = parts[1:]
+        if item.price > 0:
+            self.check_main_icon(a, x, item)
+            self.click((x, 210))
+        parchment = before.recipe_icons[i] if before.recipe_icons else None
+        if item.needs_scroll_click:
+            def rolled():
+                return self.read_when_ready(item.name, slots, lambda: self.column_changed(a, i, item))
+            clicked = self.buy_scroll(x, item, already_rolled=rolled)
+            if clicked is not None:
+                parchment = clicked
+
+        scroll = None if item.recipe_owned else slots[-1]
+        missing_once = False
+        def delivered():
+            nonlocal missing_once
+            frame, now, actual = self.next_frame(a, expected, previous, optional=scroll,
+                                                  confirmed_locks=plan.locks)
+            new = now.offers[i]
+            if not new.name or new.price < 0:
+                raise FrameNotReady(f"Жду название и цену столбца {i+1}")
+            same = key(new.name) == key(item.name)
+            if not same and np.abs(icon(frame,x,0)-icon(a,x,0)).mean() < 20:
+                raise FrameNotReady(f"Жду обновление иконки столбца {i+1}")
+            spent = before.gold - now.gold
+            if item.price > 0 and spent == 0:
+                raise FrameNotReady("Жду списание золота")
+            if spent < 0 or (spent != item.price and (same or not matches_repricing(before,now,i,spent))):
+                raise Stop(f"F7 • вместо {item.price} списано {spent}. Проверьте покупки")
+            if same:
+                # An identical offer can return immediately. Without visible turnover,
+                # never use the optional missing-scroll shortcut or a price estimate.
+                if actual != expected:
+                    raise FrameNotReady(f"Жду свиток в ячейке {scroll}")
+                if scroll is not None:
+                    patch = parchment
+                    if patch is None and now.recipe_icons:
+                        patch = now.recipe_icons[i]
+                    if not received_scroll(frame, scroll, self.dx, patch):
+                        raise FrameNotReady(f"Жду подтверждение свитка {item.name} в ячейке {scroll}")
+                return frame, now, actual
+            if scroll is not None and scroll not in actual and not missing_once:
+                missing_once = True
+                raise FrameNotReady("Проверяю, появился ли новый свиток")
+            return frame, now, actual
+
+        frame, now, actual = self.read_when_ready(item.name, slots, delivered)
+        self.stock.update(assign_slots(frame, self.dx, parts, +missing))
+        if scroll in actual:
+            self.stock[scroll] = Held(scroll=key(item.name))
+        if set(self.stock) != actual:
+            raise Stop("F7 • ячейки расходятся с планом, продажа отменена")
+        self.show_stock()
+        return frame, now
+
+    def reusable_locked_part(self, slot, frame, now, columns):
+        held = self.stock[slot]
+        if not held.locked or len(held.names) != 1:
+            return None
+        for c in columns:
+            offer = now.offers[c.index]
+            if not offer.owned or offer.pinned is not False or not offer.enabled or offer.price < 0:
+                continue
+            fresh = read_column(frame, c.index, offer)
+            if fresh and held.names.intersection(fresh.owned):
+                return offer.name
+        return None
+
+    def release(self, a, before, columns, unresolved=()):
+        keep = keep_slots(self.stock, columns, unresolved)
+        order = sale_order(set(self.stock) - keep)
+        if not self.stock:
+            return None
+        confirmed = {s for s in keep if not self.stock[s].locked}
+        self.report("log", f"F7 • план продажи {order}, сохранить {sorted(keep)}, поставить замки {sorted(confirmed)}")
+        for slot in sorted(confirmed):
+            self.lock(slot)
+        if not order:
+            self.report("log", "F7 • все оставшиеся части нужны лавке. Свободного места или золота не хватает")
+            return None
+        # One inventory crop before the entire queue. Never click an inferred
+        # empty cell, nor re-read the screen between sales.
+        locked = self.inventory_frame(a)
+        if new_slots(a, locked, self.baseline_slots | set(self.stock), confirmed_locks=confirmed):
+            raise Stop("F7 • перед продажей изменился инвентарь")
+        self.report("log", f"F7 • оставляю {sorted(keep)}, продаю {order}")
+        self.sell_in_order(order, retained=keep)
+        pending_sale = None
+        def restored():
+            nonlocal pending_sale
+            # Compare locked icons to the already verified post-lock crop.
+            # The overlay is an allowed change only once, before the queue.
+            frame, now, actual = self.next_frame(locked, keep, keep, selling=order)
+            if now.gold < before.gold:
+                raise Stop("F7 • золото уменьшилось при продаже")
+            remaining = actual - keep
+            if remaining:
+                # No re-clicks. Carry a missed sale only if the exact locked
+                # purchase is unchanged and a refreshed offer confirms ownership.
+                signature = (remaining, now.gold, now.offers)
+                stable = pending_sale == signature
+                pending_sale = signature
+                target = None
+                if stable and len(remaining) == 1 and len(order) > 1 and now.gold > before.gold:
+                    slot = next(iter(remaining))
+                    target = self.reusable_locked_part(slot, frame, now, columns)
+                if not target:
+                    raise FrameNotReady(f"Жду освобождения ячеек {sorted(remaining)} после продажи")
+                keep.add(slot)
+                self.report("log", f"F7 • ячейка {slot} осталась после продажи и нужна для {target}. Сохраняю без повторного клика")
+            if not keep and now.gold < self.start_gold:
+                raise FrameNotReady("Жду возврата золота")
+            return frame, now
+        state = self.read_when_ready("Продажа F7", set(order) | keep, restored)
+        self.stock = {s: self.stock[s] for s in keep}
+        self.show_stock()
+        return state
+
+    def run_smart(self, allowed, pause):
+        self.stock = {}
+        self.row_cache = {}
+        a, reading = self.read_when_ready("Лавка F7", (), self.frame)
+        self.dx = inventory_offset(a)
+        self.baseline, self.baseline_slots = a, personal_slots(a)
+        self.start_gold = reading.gold
+        self.report("inventory", self.baseline_slots)
+        pending = set()
+        follow = None
+        bonus = set()
+        deferred = {}
+        marked = set()
+        while not self.cancelled.is_set():
+            # Reuse the last delivery or sale frame. All priority and conflict
+            # checks below are pure operations on this frame and our ledger.
+            scrolls = {i for i, v in self.stock.items() if v.scroll}
+            reading = personal_recipes(a, reading, scrolls)
+            # Do not click the dimmed zero-price recipe a second time, or keep
+            # parts solely for a purchase that is already complete.
+            # A refund can restore the price and a relic can change columns.
+            # The virtual pin follows the item for this F7 session only.
+            enabled = [ok and key(o.name) not in marked for ok,o in zip(allowed,reading.offers)]
+            active = self.active_columns(reading, enabled, deferred)
+            columns = self.columns(a, reading, active)
+            available = {c.index for c in columns}
+            pending.intersection_update(available)
+            if not pending:
+                pending = available.copy()
+                bonus.clear()
+            choices = plans(reading, columns, self.baseline_slots, self.stock, pending, follow)
+            if not choices:
+                # A previously deferred column can be mid-refresh. Don't decide
+                # what to sell until its new contents are known.
+                def incomplete(state):
+                    return any(ok and key(o.name) not in marked and
+                               (o.pinned is None or (o.pinned is False and (not o.name or o.price < 0)))
+                               for ok, o in zip(allowed, state.offers))
+                if incomplete(reading):
+                    held = set(self.stock)
+                    def ready():
+                        frame, now, _ = self.next_frame(a, held, held)
+                        if incomplete(now):
+                            raise FrameNotReady("Жду обновление лавки перед продажей")
+                        return frame, now
+                    a, reading = self.read_when_ready("Проверка лавки F7", held, ready)
+                    continue
+                unresolved = [o.name for i,o in enumerate(reading.offers)
+                              if active[i] and o.pinned is False and i not in available]
+                state = self.release(a, reading, columns, unresolved)
+                if state is None:
+                    self.report("log", "F7 • нет доступного безопасного выкупа")
+                    return
+                a, reading = state
+                follow = None
+                continue
+            plan = choices[0]
+            i = plan.column.index
+            bought = reading.offers[i]
+            a, reading = self.buy(a, reading, plan)
+            current = reading.offers[i]
+            same = key(current.name) == key(bought.name)
+            if same and key(bought.name) in RELICS:
+                marked.add(key(bought.name))
+                self.report("marked", key(bought.name))
+                self.report("log", f"F7 • {bought.name} остался после выкупа. Меченый предмет, пропускаю до перезапуска F7")
+            elif same and current.price == 0:
+                deferred[i] = key(bought.name)
+                self.report("log", f"F7 • {bought.name} выкуплен. Пропускаю столбец {i+1} до смены товара или цены")
+            if i not in pending:
+                bonus.add(i)
+            pending.discard(i)
+            # One immediate repeat per column while other originals are waiting.
+            follow = i if i not in bonus else None
+            message = f"подтверждён выкуп {bought.name} в столбце {i+1}" if same else f"обновлён столбец {i+1}"
+            self.report("done", f"F7 • {message}")
+            if self.cancelled.wait(pause):
+                return

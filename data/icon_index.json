@@ -1,0 +1,1169 @@
+{
+  "shop": {
+    "Buckler": {
+      "url": "https://dota2.ru/img/items/buckler.webp?",
+      "file": "buckler.png"
+    },
+    "Headdress": {
+      "url": "https://dota2.ru/img/items/headdress.webp?",
+      "file": "headdress.png"
+    },
+    "Ring of Basilius": {
+      "url": "https://dota2.ru/img/items/ring_of_basilius.webp?",
+      "file": "ring_of_basilius.png"
+    },
+    "Magic Wand": {
+      "url": "https://dota2.ru/img/items/magic_wand.webp?",
+      "file": "magic_wand.png"
+    },
+    "Bracer": {
+      "url": "https://dota2.ru/img/items/bracer.webp?",
+      "file": "bracer.png"
+    },
+    "Null Talisman": {
+      "url": "https://dota2.ru/img/items/null_talisman.webp?",
+      "file": "null_talisman.png"
+    },
+    "Wraith Band": {
+      "url": "https://dota2.ru/img/items/wraith_band.webp?",
+      "file": "wraith_band.png"
+    },
+    "Soul Ring": {
+      "url": "https://dota2.ru/img/items/soul_ring.webp?",
+      "file": "soul_ring.png"
+    },
+    "Urn of Shadows": {
+      "url": "https://dota2.ru/img/items/urn_of_shadows.webp?",
+      "file": "urn_of_shadows.png"
+    },
+    "Orb of Corrosion": {
+      "url": "https://dota2.ru/img/items/orb_of_corrosion.webp?",
+      "file": "orb_of_corrosion.png"
+    },
+    "Tranquil Boots": {
+      "url": "https://dota2.ru/img/items/tranquil_boots.webp?",
+      "file": "tranquil_boots.png"
+    },
+    "Bloodslinger": {
+      "url": "https://dota2.ru/img/items/bloodslinger.webp?",
+      "file": "bloodslinger.png"
+    },
+    "Falcon Blade": {
+      "url": "https://dota2.ru/img/items/falcon_blade.webp?",
+      "file": "falcon_blade.png"
+    },
+    "Pavise": {
+      "url": "https://dota2.ru/img/items/pavise.webp?",
+      "file": "pavise.png"
+    },
+    "Aghanim's Shard": {
+      "url": "https://dota2.ru/img/items/aghanims_shard.webp?",
+      "file": "aghanims_shard.png"
+    },
+    "Perseverance": {
+      "url": "https://dota2.ru/img/items/perseverance.webp?",
+      "file": "pers.png"
+    },
+    "Power Treads": {
+      "url": "https://dota2.ru/img/items/power_treads.webp?",
+      "file": "power_treads.png"
+    },
+    "Phase Boots": {
+      "url": "https://dota2.ru/img/items/phase_boots.webp?",
+      "file": "phase_boots.png"
+    },
+    "Arcane Boots": {
+      "url": "https://dota2.ru/img/items/arcane_boots.webp?",
+      "file": "arcane_boots.png"
+    },
+    "Drum of Endurance": {
+      "url": "https://dota2.ru/img/items/drum_of_endurance.webp?",
+      "file": "ancient_janggo.png"
+    },
+    "Oblivion Staff": {
+      "url": "https://dota2.ru/img/items/oblivion_staff.webp?",
+      "file": "oblivion_staff.png"
+    },
+    "Vanguard": {
+      "url": "https://dota2.ru/img/items/vanguard.webp?",
+      "file": "vanguard.png"
+    },
+    "Veil of Discord": {
+      "url": "https://dota2.ru/img/items/veil_of_discord.webp?",
+      "file": "veil_of_discord.png"
+    },
+    "Essence Distiller": {
+      "url": "https://dota2.ru/img/items/essence_distiller.webp?",
+      "file": "essence_distiller.png"
+    },
+    "Mekansm": {
+      "url": "https://dota2.ru/img/items/mekansm.webp?",
+      "file": "mekansm.png"
+    },
+    "Mask of Madness": {
+      "url": "https://dota2.ru/img/items/mask_of_madness.webp?",
+      "file": "mask_of_madness.png"
+    },
+    "Crystalys": {
+      "url": "https://dota2.ru/img/items/crystalys.webp?",
+      "file": "lesser_crit.png"
+    },
+    "Dragon Lance": {
+      "url": "https://dota2.ru/img/items/dragon_lance.webp?",
+      "file": "dragon_lance.png"
+    },
+    "Hyperstone": {
+      "url": "https://dota2.ru/img/items/hyperstone.webp?",
+      "file": "hyperstone.png"
+    },
+    "Kaya": {
+      "url": "https://dota2.ru/img/items/kaya.webp?",
+      "file": "kaya.png"
+    },
+    "Sange": {
+      "url": "https://dota2.ru/img/items/sange.webp?",
+      "file": "sange.png"
+    },
+    "Yasha": {
+      "url": "https://dota2.ru/img/items/yasha.webp?",
+      "file": "yasha.png"
+    },
+    "Aether Lens": {
+      "url": "https://dota2.ru/img/items/aether_lens.webp?",
+      "file": "aether_lens.png"
+    },
+    "Glimmer Cape": {
+      "url": "https://dota2.ru/img/items/glimmer_cape.webp?",
+      "file": "glimmer_cape.png"
+    },
+    "Demon Edge": {
+      "url": "https://dota2.ru/img/items/demon_edge.webp?",
+      "file": "demon_edge.png"
+    },
+    "Force Staff": {
+      "url": "https://dota2.ru/img/items/force_staff.webp?",
+      "file": "force_staff.png"
+    },
+    "Hand of Midas": {
+      "url": "https://dota2.ru/img/items/hand_of_midas.webp?",
+      "file": "hand_of_midas.png"
+    },
+    "Vladmir's Offering": {
+      "url": "https://dota2.ru/img/items/vladmirs_offering.webp?",
+      "file": "vladmir.png"
+    },
+    "Blink Dagger": {
+      "url": "https://dota2.ru/img/items/blink_dagger.webp?",
+      "file": "blink.png"
+    },
+    "Holy Locket": {
+      "url": "https://dota2.ru/img/items/holy_locket.webp?",
+      "file": "holy_locket.png"
+    },
+    "Rod of Atos": {
+      "url": "https://dota2.ru/img/items/rod_of_atos.webp?",
+      "file": "rod_of_atos.png"
+    },
+    "Blade Mail": {
+      "url": "https://dota2.ru/img/items/blade_mail.webp?",
+      "file": "blade_mail.png"
+    },
+    "Heaven's Halberd": {
+      "url": "https://dota2.ru/img/items/heavens_halberd.webp?",
+      "file": "heavens_halberd.png"
+    },
+    "Armlet of Mordiggian": {
+      "url": "https://dota2.ru/img/items/armlet_of_mordiggian.webp?",
+      "file": "armlet.png"
+    },
+    "Boots of Travel": {
+      "url": "https://dota2.ru/img/items/boots_of_travel.webp?",
+      "file": "travel_boots.png"
+    },
+    "Diffusal Blade": {
+      "url": "https://dota2.ru/img/items/diffusal_blade.webp?",
+      "file": "diffusal_blade.png"
+    },
+    "Helm of the Dominator": {
+      "url": "https://dota2.ru/img/items/helm_of_the_dominator.webp?",
+      "file": "helm_of_the_dominator.png"
+    },
+    "Specialist's Array": {
+      "url": "https://dota2.ru/img/items/specialists_array.webp?",
+      "file": "specialists_array.png"
+    },
+    "Solar Crest": {
+      "url": "https://dota2.ru/img/items/solar_crest.webp?",
+      "file": "solar_crest.png"
+    },
+    "Consecrated Wraps": {
+      "url": "https://dota2.ru/img/items/consecrated_wraps.webp?",
+      "file": "consecrated_wraps.png"
+    },
+    "Eul's Scepter of Divinity": {
+      "url": "https://dota2.ru/img/items/euls_scepter_of_divinity.webp?",
+      "file": "cyclone.png"
+    },
+    "Phylactery": {
+      "url": "https://dota2.ru/img/items/phylactery.webp?",
+      "file": "phylactery.png"
+    },
+    "Echo Sabre": {
+      "url": "https://dota2.ru/img/items/echo_sabre.webp?",
+      "file": "echo_sabre.png"
+    },
+    "Spirit Vessel": {
+      "url": "https://dota2.ru/img/items/spirit_vessel.webp?",
+      "file": "spirit_vessel.png"
+    },
+    "Meteor Hammer": {
+      "url": "https://dota2.ru/img/items/meteor_hammer.webp?",
+      "file": "meteor_hammer.png"
+    },
+    "Witch Blade": {
+      "url": "https://dota2.ru/img/items/witch_blade.webp?",
+      "file": "witch_blade.png"
+    },
+    "Eaglesong": {
+      "url": "https://dota2.ru/img/items/eaglesong.webp?",
+      "file": "eagle.png"
+    },
+    "Mystic Staff": {
+      "url": "https://dota2.ru/img/items/mystic_staff.webp?",
+      "file": "mystic_staff.png"
+    },
+    "Reaver": {
+      "url": "https://dota2.ru/img/items/reaver.webp?",
+      "file": "reaver.png"
+    },
+    "Ultimate Orb": {
+      "url": "https://dota2.ru/img/items/ultimate_orb.webp?",
+      "file": "ultimate_orb.png"
+    },
+    "Skull Basher": {
+      "url": "https://dota2.ru/img/items/skull_basher.webp?",
+      "file": "basher.png"
+    },
+    "Maelstrom": {
+      "url": "https://dota2.ru/img/items/maelstrom.webp?",
+      "file": "maelstrom.png"
+    },
+    "Aeon Disk": {
+      "url": "https://dota2.ru/img/items/aeon_disk.webp?",
+      "file": "aeon_disk.png"
+    },
+    "Dagon": {
+      "url": "https://dota2.ru/img/items/dagon.webp?",
+      "file": "dagon_5.png"
+    },
+    "Soul Booster": {
+      "url": "https://dota2.ru/img/items/soul_booster.webp?",
+      "file": "soul_booster.png"
+    },
+    "Mage Slayer": {
+      "url": "https://dota2.ru/img/items/mage_slayer.webp?",
+      "file": "mage_slayer.png"
+    },
+    "Shadow Blade": {
+      "url": "https://dota2.ru/img/items/shadow_blade.webp?",
+      "file": "invis_sword.png"
+    },
+    "Orchid Malevolence": {
+      "url": "https://dota2.ru/img/items/orchid_malevolence.webp?",
+      "file": "orchid.png"
+    },
+    "Sacred Relic": {
+      "url": "https://dota2.ru/img/items/sacred_relic.webp?",
+      "file": "relic.png"
+    },
+    "Desolator": {
+      "url": "https://dota2.ru/img/items/desolator.webp?",
+      "file": "desolator.png"
+    },
+    "Crimson Guard": {
+      "url": "https://dota2.ru/img/items/crimson_guard.webp?",
+      "file": "crimson_guard.png"
+    },
+    "Pipe of Insight": {
+      "url": "https://dota2.ru/img/items/pipe_of_insight.webp?",
+      "file": "pipe.png"
+    },
+    "Ristul's Devotion": {
+      "url": "https://dota2.ru/img/items/ristuls_devotion.webp?",
+      "file": "ristuls_devotion.png"
+    },
+    "Lotus Orb": {
+      "url": "https://dota2.ru/img/items/lotus_orb.webp?",
+      "file": "lotus_orb.png"
+    },
+    "Battle Fury": {
+      "url": "https://dota2.ru/img/items/battle_fury.webp?",
+      "file": "bfury.png"
+    },
+    "Kaya and Sange": {
+      "url": "https://dota2.ru/img/items/kaya_and_sange.webp?",
+      "file": "kaya_and_sange.png"
+    },
+    "Sange and Yasha": {
+      "url": "https://dota2.ru/img/items/sange_and_yasha.webp?",
+      "file": "sange_and_yasha.png"
+    },
+    "Yasha and Kaya": {
+      "url": "https://dota2.ru/img/items/yasha_and_kaya.webp?",
+      "file": "yasha_and_kaya.png"
+    },
+    "Black King Bar": {
+      "url": "https://dota2.ru/img/items/black_king_bar.webp?",
+      "file": "black_king_bar.png"
+    },
+    "Aghanim's Scepter": {
+      "url": "https://dota2.ru/img/items/aghanims_scepter.webp?",
+      "file": "ultimate_scepter.png"
+    },
+    "Boots of Bearing": {
+      "url": "https://dota2.ru/img/items/boots_of_bearing.webp?",
+      "file": "boots_of_bearing.png"
+    },
+    "Guardian Greaves": {
+      "url": "https://dota2.ru/img/items/guardian_greaves.webp?",
+      "file": "guardian_greaves.png"
+    },
+    "Nullifier": {
+      "url": "https://dota2.ru/img/items/nullifier.webp?",
+      "file": "nullifier.png"
+    },
+    "Boots of Travel 2": {
+      "url": "https://dota2.ru/img/items/boots_of_travel_2.webp?",
+      "file": "travel_boots_2.png"
+    },
+    "Shiva's Guard": {
+      "url": "https://dota2.ru/img/items/shivas_guard.webp?",
+      "file": "shivas_guard.png"
+    },
+    "Hurricane Pike": {
+      "url": "https://dota2.ru/img/items/hurricane_pike.webp?",
+      "file": "hurricane_pike.png"
+    },
+    "Manta Style": {
+      "url": "https://dota2.ru/img/items/manta_style.webp?",
+      "file": "manta.png"
+    },
+    "Gleipnir": {
+      "url": "https://dota2.ru/img/items/gleipnir.webp?",
+      "file": "gungir.png"
+    },
+    "Bloodstone": {
+      "url": "https://dota2.ru/img/items/bloodstone.webp?",
+      "file": "bloodstone.png"
+    },
+    "Harpoon": {
+      "url": "https://dota2.ru/img/items/harpoon.webp?",
+      "file": "harpoon.png"
+    },
+    "Radiance": {
+      "url": "https://dota2.ru/img/items/radiance.webp?",
+      "file": "radiance.png"
+    },
+    "Crella's Crozier": {
+      "url": "https://dota2.ru/img/items/crellas_crozier.webp?",
+      "file": "crellas_crozier.png"
+    },
+    "Linken's Sphere": {
+      "url": "https://dota2.ru/img/items/linkens_sphere.webp?",
+      "file": "sphere.png"
+    },
+    "Butterfly": {
+      "url": "https://dota2.ru/img/items/butterfly.webp?",
+      "file": "butterfly.png"
+    },
+    "Monkey King Bar": {
+      "url": "https://dota2.ru/img/items/monkey_king_bar.webp?",
+      "file": "monkey_king_bar.png"
+    },
+    "Refresher Orb": {
+      "url": "https://dota2.ru/img/items/refresher_orb.webp?",
+      "file": "refresher.png"
+    },
+    "Satanic": {
+      "url": "https://dota2.ru/img/items/satanic.webp?",
+      "file": "satanic.png"
+    },
+    "Octarine Core": {
+      "url": "https://dota2.ru/img/items/octarine_core.webp?",
+      "file": "octarine_core.png"
+    },
+    "Assault Cuirass": {
+      "url": "https://dota2.ru/img/items/assault_cuirass.webp?",
+      "file": "assault.png"
+    },
+    "Daedalus": {
+      "url": "https://dota2.ru/img/items/daedalus.webp?",
+      "file": "greater_crit.png"
+    },
+    "Ethereal Blade": {
+      "url": "https://dota2.ru/img/items/ethereal_blade.webp?",
+      "file": "ethereal_blade.png"
+    },
+    "Scythe of Vyse": {
+      "url": "https://dota2.ru/img/items/scythe_of_vyse.webp?",
+      "file": "sheepstick.png"
+    },
+    "Heart of Tarrasque": {
+      "url": "https://dota2.ru/img/items/heart_of_tarrasque.webp?",
+      "file": "heart.png"
+    },
+    "Caduceus": {
+      "url": "https://dota2.ru/img/items/caduceus.webp?",
+      "file": "caduceus.png"
+    },
+    "Mjollnir": {
+      "url": "https://dota2.ru/img/items/mjollnir.webp?",
+      "file": "mjollnir.png"
+    },
+    "Divine Rapier": {
+      "url": "https://dota2.ru/img/items/divine_rapier.webp?",
+      "file": "rapier.png"
+    },
+    "Silver Edge": {
+      "url": "https://dota2.ru/img/items/silver_edge.webp?",
+      "file": "silver_edge.png"
+    },
+    "Aghanim's Blessing": {
+      "url": "https://dota2.ru/img/items/aghanims_blessing.webp?",
+      "file": "ultimate_scepter_2.png"
+    },
+    "Eye of Skadi": {
+      "url": "https://dota2.ru/img/items/eye_of_skadi.webp?",
+      "file": "skadi.png"
+    },
+    "Hydra's Breath": {
+      "url": "https://dota2.ru/img/items/hydras_breath.webp?",
+      "file": "hydras_breath.png"
+    },
+    "Sabatons of Mordiggian": {
+      "url": "https://dota2.ru/img/items/sabatons_of_mordiggian.webp?",
+      "file": "berserkers_sabatons.png"
+    },
+    "Parasma": {
+      "url": "https://dota2.ru/img/items/parasma.webp?",
+      "file": "devastator.png"
+    },
+    "Skypiercer": {
+      "url": "https://dota2.ru/img/items/skypiercer.webp?",
+      "file": "skypiercer.png"
+    },
+    "Starforge": {
+      "url": "https://dota2.ru/img/items/starforge.webp?",
+      "file": "starforge.png"
+    },
+    "Disperser": {
+      "url": "https://dota2.ru/img/items/disperser.webp?",
+      "file": "disperser.png"
+    },
+    "Abyssal Blade": {
+      "url": "https://dota2.ru/img/items/abyssal_blade.webp?",
+      "file": "abyssal_blade.png"
+    },
+    "Bloodthorn": {
+      "url": "https://dota2.ru/img/items/bloodthorn.webp?",
+      "file": "bloodthorn.png"
+    },
+    "Arcane Blink": {
+      "url": "https://dota2.ru/img/items/arcane_blink.webp?",
+      "file": "arcane_blink.png"
+    },
+    "Overwhelming Blink": {
+      "url": "https://dota2.ru/img/items/overwhelming_blink.webp?",
+      "file": "overwhelming_blink.png"
+    },
+    "Swift Blink": {
+      "url": "https://dota2.ru/img/items/swift_blink.webp?",
+      "file": "swift_blink.png"
+    },
+    "Wind Waker": {
+      "url": "https://dota2.ru/img/items/wind_waker.webp?",
+      "file": "wind_waker.png"
+    },
+    "Quelling Blade": {
+      "url": "https://dota2.ru/img/items/quelling_blade.webp?",
+      "file": "quelling_blade.png"
+    },
+    "Gauntlets of Strength": {
+      "url": "https://dota2.ru/img/items/gauntlets_of_strength.webp?",
+      "file": "gauntlets.png"
+    },
+    "Mantle of Intelligence": {
+      "url": "https://dota2.ru/img/items/mantle_of_intelligence.webp?",
+      "file": "mantle.png"
+    },
+    "Slippers of Agility": {
+      "url": "https://dota2.ru/img/items/slippers_of_agility.webp?",
+      "file": "slippers.png"
+    },
+    "Circlet": {
+      "url": "https://dota2.ru/img/items/circlet.webp?",
+      "file": "circlet.png"
+    },
+    "Ring of Protection": {
+      "url": "https://dota2.ru/img/items/ring_of_protection.webp?",
+      "file": "ring_of_protection.png"
+    },
+    "Ring of Regen": {
+      "url": "https://dota2.ru/img/items/ring_of_regen.webp?",
+      "file": "ring_of_regen.png"
+    },
+    "Sage's Mask": {
+      "url": "https://dota2.ru/img/items/sages_mask.webp?",
+      "file": "sobi_mask.png"
+    },
+    "Magic Stick": {
+      "url": "https://dota2.ru/img/items/magic_stick.webp?",
+      "file": "magic_stick.png"
+    },
+    "Infused Raindrops": {
+      "url": "https://dota2.ru/img/items/infused_raindrops.webp?",
+      "file": "infused_raindrop.png"
+    },
+    "Wind Lace": {
+      "url": "https://dota2.ru/img/items/wind_lace.webp?",
+      "file": "wind_lace.png"
+    },
+    "Fluffy Hat": {
+      "url": "https://dota2.ru/img/items/fluffy_hat.webp?",
+      "file": "fluffy_hat.png"
+    },
+    "Wizard Hat": {
+      "url": "https://dota2.ru/img/items/wizard_hat.webp?",
+      "file": "wizard_hat.png"
+    },
+    "Orb of Blight": {
+      "url": "https://dota2.ru/img/items/orb_of_blight.webp?",
+      "file": "blight_stone.png"
+    },
+    "Orb of Frost": {
+      "url": "https://dota2.ru/img/items/orb_of_frost.webp?",
+      "file": "orb_of_frost.png"
+    },
+    "Orb of Venom": {
+      "url": "https://dota2.ru/img/items/orb_of_venom.webp?",
+      "file": "orb_of_venom.png"
+    },
+    "Band of Elvenskin": {
+      "url": "https://dota2.ru/img/items/band_of_elvenskin.webp?",
+      "file": "boots_of_elves.png"
+    },
+    "Belt of Strength": {
+      "url": "https://dota2.ru/img/items/belt_of_strength.webp?",
+      "file": "belt_of_strength.png"
+    },
+    "Blades of Attack": {
+      "url": "https://dota2.ru/img/items/blades_of_attack.webp?",
+      "file": "blades_of_attack.png"
+    },
+    "Crown": {
+      "url": "https://dota2.ru/img/items/crown.webp?",
+      "file": "crown.png"
+    },
+    "Gloves of Haste": {
+      "url": "https://dota2.ru/img/items/gloves_of_haste.webp?",
+      "file": "gloves.png"
+    },
+    "Robe of the Magi": {
+      "url": "https://dota2.ru/img/items/robe_of_the_magi.webp?",
+      "file": "robe.png"
+    },
+    "Shawl": {
+      "url": "https://dota2.ru/img/items/shawl.webp?",
+      "file": "shawl.png"
+    },
+    "Boots of Speed": {
+      "url": "https://dota2.ru/img/items/boots_of_speed.webp?",
+      "file": "boots.png"
+    },
+    "Chainmail": {
+      "url": "https://dota2.ru/img/items/chainmail.webp?",
+      "file": "chainmail.png"
+    },
+    "Voodoo Mask": {
+      "url": "https://dota2.ru/img/items/voodoo_mask.webp?",
+      "file": "voodoo_mask.png"
+    },
+    "Bottle": {
+      "url": "https://dota2.ru/img/items/bottle.webp?",
+      "file": "bottle.png"
+    },
+    "Ring of Health": {
+      "url": "https://dota2.ru/img/items/ring_of_health.webp?",
+      "file": "ring_of_health.png"
+    },
+    "Void Stone": {
+      "url": "https://dota2.ru/img/items/void_stone.webp?",
+      "file": "void_stone.png"
+    },
+    "Energy Booster": {
+      "url": "https://dota2.ru/img/items/energy_booster.webp?",
+      "file": "energy_booster.png"
+    },
+    "Chasm Stone": {
+      "url": "https://dota2.ru/img/items/chasm_stone.webp?",
+      "file": "chasm_stone.png"
+    },
+    "Cloak": {
+      "url": "https://dota2.ru/img/items/cloak.webp?",
+      "file": "cloak.png"
+    },
+    "Gem of True Sight": {
+      "url": "https://dota2.ru/img/items/gem_of_true_sight.webp?",
+      "file": "gem.png"
+    },
+    "Morbid Mask": {
+      "url": "https://dota2.ru/img/items/morbid_mask.webp?",
+      "file": "lifesteal.png"
+    },
+    "Quarterstaff": {
+      "url": "https://dota2.ru/img/items/quarterstaff.webp?",
+      "file": "quarterstaff.png"
+    },
+    "Shadow Amulet": {
+      "url": "https://dota2.ru/img/items/shadow_amulet.webp?",
+      "file": "shadow_amulet.png"
+    },
+    "Splintmail": {
+      "url": "https://dota2.ru/img/items/splintmail.webp?",
+      "file": "splintmail.png"
+    },
+    "Helm of Iron Will": {
+      "url": "https://dota2.ru/img/items/helm_of_iron_will.webp?",
+      "file": "helm_of_iron_will.png"
+    },
+    "Blade of Alacrity": {
+      "url": "https://dota2.ru/img/items/blade_of_alacrity.webp?",
+      "file": "blade_of_alacrity.png"
+    },
+    "Blitz Knuckles": {
+      "url": "https://dota2.ru/img/items/blitz_knuckles.webp?",
+      "file": "blitz_knuckles.png"
+    },
+    "Broadsword": {
+      "url": "https://dota2.ru/img/items/broadsword.webp?",
+      "file": "broadsword.png"
+    },
+    "Diadem": {
+      "url": "https://dota2.ru/img/items/diadem.webp?",
+      "file": "diadem.png"
+    },
+    "Ogre Axe": {
+      "url": "https://dota2.ru/img/items/ogre_axe.webp?",
+      "file": "ogre_axe.png"
+    },
+    "Staff of Wizardry": {
+      "url": "https://dota2.ru/img/items/staff_of_wizardry.webp?",
+      "file": "staff_of_wizardry.png"
+    },
+    "Vitality Booster": {
+      "url": "https://dota2.ru/img/items/vitality_booster.webp?",
+      "file": "vitality_booster.png"
+    },
+    "Point Booster": {
+      "url": "https://dota2.ru/img/items/point_booster.webp?",
+      "file": "point_booster.png"
+    },
+    "Talisman of Evasion": {
+      "url": "https://dota2.ru/img/items/talisman_of_evasion.webp?",
+      "file": "talisman_of_evasion.png"
+    },
+    "Claymore": {
+      "url": "https://dota2.ru/img/items/claymore.webp?",
+      "file": "claymore.png"
+    },
+    "Platemail": {
+      "url": "https://dota2.ru/img/items/platemail.webp?",
+      "file": "platemail.png"
+    },
+    "Ghost Scepter": {
+      "url": "https://dota2.ru/img/items/ghost_scepter.webp?",
+      "file": "ghost.png"
+    },
+    "Mithril Hammer": {
+      "url": "https://dota2.ru/img/items/mithril_hammer.webp?",
+      "file": "mithril_hammer.png"
+    },
+    "Ring of Tarrasque": {
+      "url": "https://dota2.ru/img/items/ring_of_tarrasque.webp?",
+      "file": "ring_of_tarrasque.png"
+    },
+    "Tiara of Selemene": {
+      "url": "https://dota2.ru/img/items/tiara_of_selemene.webp?",
+      "file": "tiara_of_selemene.png"
+    },
+    "Observer Ward": {
+      "url": "https://dota2.ru/img/items/observer_ward.webp?",
+      "file": "ward_observer.png"
+    },
+    "Blood Grenade": {
+      "url": "https://dota2.ru/img/items/blood_grenade.webp?",
+      "file": "blood_grenade.png"
+    },
+    "Sentry Ward": {
+      "url": "https://dota2.ru/img/items/sentry_ward.webp?",
+      "file": "ward_sentry.png"
+    },
+    "Smoke of Deceit": {
+      "url": "https://dota2.ru/img/items/smoke_of_deceit.webp?",
+      "file": "smoke_of_deceit.png"
+    },
+    "Iron Branch": {
+      "url": "https://dota2.ru/img/items/iron_branch.webp?",
+      "file": "branches.png"
+    },
+    "Clarity": {
+      "url": "https://dota2.ru/img/items/clarity.webp?",
+      "file": "clarity.png"
+    },
+    "Enchanted Mango": {
+      "url": "https://dota2.ru/img/items/enchanted_mango.webp?",
+      "file": "enchanted_mango.png"
+    },
+    "Faerie Fire": {
+      "url": "https://dota2.ru/img/items/faerie_fire.webp?",
+      "file": "faerie_fire.png"
+    },
+    "Dust of Appearance": {
+      "url": "https://dota2.ru/img/items/dust_of_appearance.webp?",
+      "file": "dust.png"
+    },
+    "Tango": {
+      "url": "https://dota2.ru/img/items/tango.webp?",
+      "file": "tango.png"
+    },
+    "Healing Salve": {
+      "url": "https://dota2.ru/img/items/healing_salve.webp?",
+      "file": "flask.png"
+    },
+    "Town Portal Scroll": {
+      "url": "https://dota2.ru/img/items/town_portal_scroll.webp?",
+      "file": "tpscroll.png"
+    },
+    "Moon Shard": {
+      "url": "https://dota2.ru/img/items/moon_shard.webp?",
+      "file": "moon_shard.png"
+    },
+    "Observer and Sentry Wards": {
+      "url": "https://dota2.ru/img/items/observer_and_sentry_wards.webp?",
+      "file": "ward_dispenser.png"
+    }
+  },
+  "neutral": {
+    "Chipped Vest": {
+      "url": "https://dota2.ru/img/items/chipped_vest.webp?",
+      "file": "chipped_vest.png"
+    },
+    "Ash Legion Shield": {
+      "url": "https://dota2.ru/img/items/ash_legion_shield.webp?",
+      "file": "ash_legion_shield.png"
+    },
+    "Possessed Mask": {
+      "url": "https://dota2.ru/img/items/possessed_mask.webp?",
+      "file": "possessed_mask.png"
+    },
+    "Dormant Curio": {
+      "url": "https://dota2.ru/img/items/dormant_curio.webp?",
+      "file": "dormant_curio.png"
+    },
+    "Red Ledger": {
+      "url": "https://dota2.ru/img/items/red_ledger.webp?",
+      "file": "red_ledger.png"
+    },
+    "Weighted Dice": {
+      "url": "https://dota2.ru/img/items/weighted_dice.webp?",
+      "file": "weighted_dice.png"
+    },
+    "Pollywog Charm": {
+      "url": "https://dota2.ru/img/items/pollywog_charm.webp?",
+      "file": "polliwog_charm.png"
+    },
+    "Seeds of Serenity": {
+      "url": "https://dota2.ru/img/items/seeds_of_serenity.webp?",
+      "file": "seeds_of_serenity.png"
+    },
+    "Forager's Kit": {
+      "url": "https://dota2.ru/img/items/foragers_kit.webp?",
+      "file": "foragers_kit.png"
+    },
+    "Kobold Cup": {
+      "url": "https://dota2.ru/img/items/kobold_cup.webp?",
+      "file": "kobold_cup.png"
+    },
+    "Stonefeather Satchel": {
+      "url": "https://dota2.ru/img/items/stonefeather_satchel.webp?",
+      "file": "stonefeather_satchel.png"
+    },
+    "Tumbler's Toy": {
+      "url": "https://dota2.ru/img/items/tumblers_toy.webp?",
+      "file": "pogo_stick.png"
+    },
+    "Psychic Headband": {
+      "url": "https://dota2.ru/img/items/psychic_headband.webp?",
+      "file": "psychic_headband.png"
+    },
+    "Safety Bubble": {
+      "url": "https://dota2.ru/img/items/safety_bubble.webp?",
+      "file": "safety_bubble.png"
+    },
+    "Metamorphic Mandible": {
+      "url": "https://dota2.ru/img/items/metamorphic_mandible.webp?",
+      "file": "metamorphic_mandible.png"
+    },
+    "Jidi Pollen Bag": {
+      "url": "https://dota2.ru/img/items/jidi_pollen_bag.webp?",
+      "file": "jidi_pollen_bag.png"
+    },
+    "Brick": {
+      "url": "https://dota2.ru/img/items/brick.webp?",
+      "file": "brick.png"
+    },
+    "Crippling Crossbow": {
+      "url": "https://dota2.ru/img/items/crippling_crossbow.webp?",
+      "file": "crippling_crossbow.png"
+    },
+    "Imp Claw": {
+      "url": "https://dota2.ru/img/items/imp_claw.webp?",
+      "file": "imp_claw.png"
+    },
+    "Gunpowder Gauntlet": {
+      "url": "https://dota2.ru/img/items/gunpowder_gauntlet.webp?",
+      "file": "gunpowder_gauntlets.png"
+    },
+    "Defiant Shell": {
+      "url": "https://dota2.ru/img/items/defiant_shell.webp?",
+      "file": "defiant_shell.png"
+    },
+    "Partisan's Brand": {
+      "url": "https://dota2.ru/img/items/partisans_brand.webp?",
+      "file": "partisans_brand.png"
+    },
+    "Spellslinger": {
+      "url": "https://dota2.ru/img/items/spellslinger.webp?",
+      "file": "spellslinger.png"
+    },
+    "Mana Draught": {
+      "url": "https://dota2.ru/img/items/mana_draught.webp?",
+      "file": "mana_draught.png"
+    },
+    "Prophet's Pendulum": {
+      "url": "https://dota2.ru/img/items/prophets_pendulum.webp?",
+      "file": "prophets_pendulum.png"
+    },
+    "Dandelion Amulet": {
+      "url": "https://dota2.ru/img/items/dandelion_amulet.webp?",
+      "file": "dandelion_amulet.png"
+    },
+    "Idol of Scree'auk": {
+      "url": "https://dota2.ru/img/items/idol_of_screeauk.webp?",
+      "file": "idol_of_screeauk.png"
+    },
+    "Balmhook": {
+      "url": "https://dota2.ru/img/items/balmhook.webp?",
+      "file": "balmhook.png"
+    },
+    "Rattlecage": {
+      "url": "https://dota2.ru/img/items/rattlecage.webp?",
+      "file": "rattlecage.png"
+    },
+    "Stormcrafter": {
+      "url": "https://dota2.ru/img/items/stormcrafter.webp?",
+      "file": "stormcrafter.png"
+    },
+    "Enchanter's Bauble": {
+      "url": "https://dota2.ru/img/items/enchanters_bauble.webp?",
+      "file": "enchanters_bauble.png"
+    },
+    "Ceremonial Robe": {
+      "url": "https://dota2.ru/img/items/ceremonial_robe.webp?",
+      "file": "ceremonial_robe.png"
+    },
+    "Harmonizer": {
+      "url": "https://dota2.ru/img/items/harmonizer.webp?",
+      "file": "harmonizer.png"
+    },
+    "Vile Phial": {
+      "url": "https://dota2.ru/img/items/vile_phial.webp?",
+      "file": "vile_phial.png"
+    },
+    "Serrated Shiv": {
+      "url": "https://dota2.ru/img/items/serrated_shiv.webp?",
+      "file": "serrated_shiv.png"
+    },
+    "Revenant's Brooch": {
+      "url": "https://dota2.ru/img/items/revenants_brooch.webp?",
+      "file": "revenants_brooch.png"
+    },
+    "Fallen Sky": {
+      "url": "https://dota2.ru/img/items/fallen_sky.webp?",
+      "file": "fallen_sky.png"
+    },
+    "Flicker": {
+      "url": "https://dota2.ru/img/items/flicker.webp?",
+      "file": "flicker.png"
+    },
+    "Minotaur Horn": {
+      "url": "https://dota2.ru/img/items/minotaur_horn.webp?",
+      "file": "minotaur_horn.png"
+    },
+    "Mind Breaker": {
+      "url": "https://dota2.ru/img/items/mind_breaker.webp?",
+      "file": "mind_breaker.png"
+    },
+    "Divine Regalia": {
+      "url": "https://dota2.ru/img/items/divine_regalia.webp?",
+      "file": "divine_regalia.png"
+    },
+    "Witchbane": {
+      "url": "https://dota2.ru/img/items/witchbane.webp?",
+      "file": "heavy_blade.png"
+    },
+    "Helm of the Hivemind": {
+      "url": "https://dota2.ru/img/items/helm_of_the_hivemind.webp?",
+      "file": "helm_of_the_hivemind.png"
+    },
+    "Dezun Bloodrite": {
+      "url": "https://dota2.ru/img/items/dezun_bloodrite.webp?",
+      "file": "dezun_bloodrite.png"
+    },
+    "Conjurer's Catalyst": {
+      "url": "https://dota2.ru/img/items/conjurers_catalyst.webp?",
+      "file": "conjurers_catalyst.png"
+    },
+    "Giant's Ring": {
+      "url": "https://dota2.ru/img/items/giants_ring.webp?",
+      "file": "giants_ring.png"
+    },
+    "Book of the Dead": {
+      "url": "https://dota2.ru/img/items/book_of_the_dead.webp?",
+      "file": "demonicon.png"
+    },
+    "Riftshadow Prism": {
+      "url": "https://dota2.ru/img/items/riftshadow_prism.webp?",
+      "file": "riftshadow_prism.png"
+    }
+  },
+  "other": {
+    "Aegis of the Immortal": {
+      "url": "https://dota2.ru/img/items/aegis_of_the_immortal.webp?",
+      "file": "aegis.png"
+    },
+    "Cheese": {
+      "url": "https://dota2.ru/img/items/cheese.webp?",
+      "file": "cheese.png"
+    },
+    "Refresher Shard": {
+      "url": "https://dota2.ru/img/items/refresher_shard.webp?",
+      "file": "refresher_shard.png"
+    },
+    "Roshan's Banner": {
+      "url": "https://dota2.ru/img/items/roshans_banner.webp?",
+      "file": "roshans_banner.png"
+    },
+    "Healing Lotus": {
+      "url": "https://dota2.ru/img/items/healing_lotus.webp?",
+      "file": "famango.png"
+    },
+    "Great Healing Lotus": {
+      "url": "https://dota2.ru/img/items/great_healing_lotus.webp?",
+      "file": "great_famango.png"
+    },
+    "Greater Healing Lotus": {
+      "url": "https://dota2.ru/img/items/greater_healing_lotus.webp?",
+      "file": "greater_famango.png"
+    },
+    "Block of Cheese": {
+      "url": "https://dota2.ru/img/items/block_of_cheese.webp?",
+      "file": "royale_with_cheese.png"
+    },
+    "Greater Horn of Battle": {
+      "url": "https://dota2.ru/img/items/greater_horn_of_battle.webp?",
+      "file": "horn_of_battle_greater.png"
+    }
+  },
+  "enchantments": {
+    "Alert": {
+      "url": "https://dota2.ru/img/items/alert.webp?",
+      "file": "enhancement_alert.png"
+    },
+    "Audacious": {
+      "url": "https://dota2.ru/img/items/audacious.webp?",
+      "file": "enhancement_audacious.png"
+    },
+    "Brawny": {
+      "url": "https://dota2.ru/img/items/brawny.webp?",
+      "file": "enhancement_brawny.png"
+    },
+    "Crude": {
+      "url": "https://dota2.ru/img/items/crude.webp?",
+      "file": "enhancement_crude.png"
+    },
+    "Evolved": {
+      "url": "https://dota2.ru/img/items/evolved.webp?",
+      "file": "enhancement_evolved.png"
+    },
+    "Feverish": {
+      "url": "https://dota2.ru/img/items/feverish.webp?",
+      "file": "enhancement_feverish.png"
+    },
+    "Fleetfooted": {
+      "url": "https://dota2.ru/img/items/fleetfooted.webp?",
+      "file": "enhancement_fleetfooted.png"
+    },
+    "Greedy": {
+      "url": "https://dota2.ru/img/items/greedy.webp?",
+      "file": "enhancement_greedy.png"
+    },
+    "Hulking": {
+      "url": "https://dota2.ru/img/items/hulking.webp?",
+      "file": "enhancement_hulking.png"
+    },
+    "Keen-eyed": {
+      "url": "https://dota2.ru/img/items/keen_eyed.webp?",
+      "file": "enhancement_keen_eyed.png"
+    },
+    "Manic": {
+      "url": "https://dota2.ru/img/items/manic.webp?",
+      "file": "enhancement_manic.png"
+    },
+    "Mystical": {
+      "url": "https://dota2.ru/img/items/mystical.webp?",
+      "file": "enhancement_mystical.png"
+    },
+    "Nimble": {
+      "url": "https://dota2.ru/img/items/nimble.webp?",
+      "file": "enhancement_nimble.png"
+    },
+    "Quickened": {
+      "url": "https://dota2.ru/img/items/quickened.webp?",
+      "file": "enhancement_quickened.png"
+    },
+    "Timeless": {
+      "url": "https://dota2.ru/img/items/timeless.webp?",
+      "file": "enhancement_timeless.png"
+    },
+    "Titanic": {
+      "url": "https://dota2.ru/img/items/titanic.webp?",
+      "file": "enhancement_titanic.png"
+    },
+    "Tough": {
+      "url": "https://dota2.ru/img/items/tough.webp?",
+      "file": "enhancement_tough.png"
+    },
+    "Vampiric": {
+      "url": "https://dota2.ru/img/items/vampiric.webp?",
+      "file": "enhancement_vampiric.png"
+    },
+    "Vital": {
+      "url": "https://dota2.ru/img/items/vital.webp?",
+      "file": "enhancement_vital.png"
+    }
+  },
+  "antiques": {
+    "Spell Prism": {
+      "file": "dark_carnival_game_mode_dc_spell_prism.png"
+    },
+    "Timeless Relic": {
+      "file": "dark_carnival_game_mode_dc_timeless_relic.png"
+    },
+    "Telescope": {
+      "file": "spy_gadget.png"
+    },
+    "Wand of the Brine": {
+      "file": "wand_of_the_brine.png"
+    },
+    "Force Boots": {
+      "file": "force_boots.png"
+    },
+    "Trickster Cloak": {
+      "file": "dark_carnival_game_mode_dc_trickster_cloak.png"
+    },
+    "Devil's Will": {
+      "file": "dark_carnival_game_mode_devils_will.png"
+    },
+    "Book of the Dead": {
+      "file": "demonicon.png"
+    },
+    "Arcanist's Armor": {
+      "file": "force_field.png"
+    },
+    "Giant's Ring": {
+      "file": "dark_carnival_game_mode_dc_giants_ring.png"
+    },
+    "Minotaur Horn": {
+      "file": "minotaur_horn.png"
+    },
+    "Havoc Hammer": {
+      "file": "havoc_hammer.png"
+    },
+    "Paladin Sword": {
+      "file": "dark_carnival_game_mode_dc_paladin_sword.png"
+    },
+    "Vermillion Robe": {
+      "file": "dark_carnival_game_mode_vermillion_robe.png"
+    },
+    "Elven Tunic": {
+      "file": "dark_carnival_game_mode_dc_elven_tunic.png"
+    },
+    "Slippers of the Abyss": {
+      "file": "slippers_of_the_abyss.png"
+    },
+    "Penta-Edged Sword": {
+      "file": "penta_edged_sword.png"
+    },
+    "Watcher's Gaze": {
+      "file": "watchers_gaze.png"
+    },
+    "Prince's Knife": {
+      "file": "princes_knife.png"
+    },
+    "Khanda": {
+      "file": "angels_demise.png"
+    },
+    "Ballista": {
+      "file": "ballista.png"
+    },
+    "Vindicator's Axe": {
+      "file": "vindicators_axe.png"
+    },
+    "Vambrace": {
+      "file": "vambrace.png"
+    },
+    "Treads of Ermacor": {
+      "file": "treads_of_ermacor.png"
+    },
+    "Apex": {
+      "file": "apex.png"
+    },
+    "Trident": {
+      "file": "dark_carnival_game_mode_dc_trident.png"
+    }
+  },
+  "intermediates": {
+    "Quickening Charm": {
+      "file": "dark_carnival_game_mode_dc_quickening_charm.png"
+    },
+    "Fairy's Trinket": {
+      "file": "dark_carnival_game_mode_dc_fairy_trinket.png"
+    },
+    "Keen Optic": {
+      "file": "keen_optic.png"
+    },
+    "Vampire Fangs": {
+      "file": "vampire_fangs.png"
+    },
+    "Pelt of the Old Wolf": {
+      "file": "pelt_of_the_old_wolf.png"
+    },
+    "Broom Handle": {
+      "file": "broom_handle.png"
+    },
+    "Enchanted Quiver": {
+      "file": "dark_carnival_game_mode_dc_enchanted_quiver.png"
+    }
+  }
+}

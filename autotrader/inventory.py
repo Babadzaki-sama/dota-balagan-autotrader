@@ -2,12 +2,60 @@ from autotrader.shop import purchase_for, next_action
 
 CENTERS = {i: (x, y) for i, (x, y) in enumerate(
     ((x, y) for y in (962, 1010, 1056) for x in (1150, 1215, 1280)), 1)}
+STASH = {i: x for i,x in enumerate(range(1672,1883,42),10)}
+BACKPACK = range(7,10)
 
 
-def route(parts):
-    if not 1 <= parts <= 6:
-        raise ValueError("Поддерживается от 1 до 6 частей")
-    return (*range(1, parts + 1), 7)
+def slot_point(slot, dx=0):
+    if slot in STASH:
+        return STASH[slot], 920
+    x, y = CENTERS[slot]
+    return x+dx, y
+
+
+def sell_point(slot, dx=0):
+    """Centre of the Sell row at 1920×1080, relative to the slot click."""
+    x, y = slot_point(slot, dx)
+    if slot in STASH:
+        # Only the first stash slot has room for the menu on its right.
+        return x + (120 if slot == 10 else -120), y + 22
+    # The bottom edge pushes the second row and backpack menus upwards.
+    return x + 120, y + (24, 8, -38)[(slot - 1) // 3]
+
+
+def route(parts, occupied=(), owned_count=0, *, recipe_owned=False):
+    """Parts fill all groups in order. A scroll uses the backpack, then the stash."""
+    if not 1 <= parts <= 6 or not 0 <= owned_count <= parts:
+        raise ValueError("Проверьте количество частей")
+    used = set(occupied)
+    count = parts - owned_count
+    components = [i for i in (*CENTERS, *STASH) if i not in used][:count]
+    used.update(components)
+    scroll = next((i for i in (*BACKPACK, *STASH) if i not in used), None)
+    if len(components) != count or (not recipe_owned and scroll is None):
+        raise ValueError("Не хватает места для частей и свитка с учётом тайника")
+    if recipe_owned:
+        if not components:
+            raise ValueError("Все части и свиток уже есть")
+        return tuple(components)
+    return (*components, scroll)
+
+
+def purchase_slots(offer, occupied):
+    if offer.is_shard:
+        used = set(occupied)
+        if not CENTERS.keys() <= used:
+            raise ValueError("Для Shard нужны все 9 занятых ячеек")
+        slot = next((i for i in STASH if i not in used), None)
+        if slot is None:
+            raise ValueError("Для Shard нет места в тайнике")
+        return (slot,)
+    return route(offer.parts, occupied, offer.owned_count, recipe_owned=offer.recipe_owned)
+
+
+def sale_order(slots):
+    """Sell rightmost stash slots first, before freeing backpack slots."""
+    return sorted(slots, key=lambda i: -i if i in STASH else i)
 
 
 def simulate(parts, separate_scroll=False, lock_ok=True, *, hidden=None,

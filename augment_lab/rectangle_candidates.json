@@ -1,0 +1,684 @@
+{
+  "measurements": {
+    "frames": 17,
+    "headers_without_card": 89,
+    "main_cards": 81,
+    "attached_penalties": 16,
+    "height_counts": {
+      "86": 3,
+      "87": 55,
+      "88": 1,
+      "89": 18,
+      "121": 2,
+      "153": 2
+    }
+  },
+  "schema_version": 1,
+  "hud": [1920, 1080],
+  "coordinates": "[x, y, x2, y2], правая и нижняя границы исключены. Координаты приведены к полному HUD. Для исходного файла прибавить offset_xy к обоим углам.",
+  "scope": "Видимые компоненты четырёх предложений. Отдельная витрина справа не входит.",
+  "columns_x": [
+    [231, 477],
+    [533, 779],
+    [835, 1081],
+    [1137, 1383]
+  ],
+  "column_step": 302,
+  "search_y": [281, 848],
+  "anchor": "Y = верхний край иконки компонента + 52. Без прокрутки для первой строки Y ≈ 345.",
+  "width": 246,
+  "first_y": 345,
+  "top_delta_from_icon": 52,
+  "body_height_candidates": [65, 99, 131],
+  "height_tolerance": 3,
+  "footer_height": 22,
+  "height_including_footer": [87, 121, 153],
+  "regions_relative_to_card": {
+    "note": "x и y относительно левого верхнего угла основной карточки. Подпись и описание относятся к положительной примочке. E = Y + H.",
+    "color_sample": [3, 5, 7, 22],
+    "title": [4, 3, 182, 22],
+    "description": "[4, 26, 181, H-24]",
+    "footer": "[0, H-22, 246, H]",
+    "penalty": "[0, H+1, 246, H+29]",
+    "penalty_sample": "[3, H+4, 7, H+23]",
+    "footer_probe_x": [
+      [8, 22],
+      [152, 165],
+      [221, 236]
+    ]
+  },
+  "next_component_prediction": {
+    "no_augment": "Y + 72…74",
+    "main_only": "E + 78…80",
+    "with_penalty": "E + 107",
+    "note": "Прогноз. Повторно привязать к рамке следующей иконки. На длинных или обрезанных карточках проверять фактический нижний край."
+  },
+  "first_row_candidates": [
+    [
+      [231, 345, 477, 432],
+      [231, 345, 477, 466],
+      [231, 345, 477, 498]
+    ],
+    [
+      [533, 345, 779, 432],
+      [533, 345, 779, 466],
+      [533, 345, 779, 498]
+    ],
+    [
+      [835, 345, 1081, 432],
+      [835, 345, 1081, 466],
+      [835, 345, 1081, 498]
+    ],
+    [
+      [1137, 345, 1383, 432],
+      [1137, 345, 1383, 466],
+      [1137, 345, 1383, 498]
+    ]
+  ],
+  "samples": [
+    {
+      "file": ".dev/assets/screens/Снимок экрана 2026-12-28 150211.png",
+      "offset_xy": [-191, -98],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 2,
+          "rarity": "eldritch",
+          "main": [231, 417, 477, 504]
+        },
+        {
+          "column": 2,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [533, 345, 779, 466],
+          "penalty": [533, 467, 779, 495]
+        },
+        {
+          "column": 2,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [533, 573, 779, 660]
+        },
+        {
+          "column": 2,
+          "visible_row": 3,
+          "rarity": "eldritch",
+          "main": [533, 739, 779, 826]
+        },
+        {
+          "column": 3,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [835, 345, 1081, 432]
+        },
+        {
+          "column": 3,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [835, 510, 1081, 631]
+        },
+        {
+          "column": 4,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [1137, 345, 1383, 432]
+        }
+      ]
+    },
+    {
+      "file": ".dev/assets/screens/Снимок экрана 2026-12-28 160351.png",
+      "offset_xy": [-175, -87],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [231, 345, 477, 432],
+          "penalty": [231, 433, 477, 461]
+        },
+        {
+          "column": 1,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [231, 539, 477, 628]
+        },
+        {
+          "column": 2,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [533, 418, 779, 505]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [1137, 418, 1383, 507],
+          "penalty": [1137, 508, 1383, 536]
+        }
+      ]
+    },
+    {
+      "file": ".dev/assets/screens/Снимок экрана 2026-12-28 160356.png",
+      "offset_xy": [0, -7],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [231, 345, 477, 432],
+          "penalty": [231, 433, 477, 461]
+        },
+        {
+          "column": 1,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [231, 539, 477, 628]
+        },
+        {
+          "column": 2,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [533, 418, 779, 505]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [1137, 418, 1383, 507],
+          "penalty": [1137, 508, 1383, 536]
+        }
+      ]
+    },
+    {
+      "file": ".dev/assets/screens/Снимок экрана 2026-12-28 160400.png",
+      "offset_xy": [0, 0],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [231, 345, 477, 432],
+          "penalty": [231, 433, 477, 461]
+        },
+        {
+          "column": 1,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [231, 539, 477, 628]
+        },
+        {
+          "column": 2,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [533, 418, 779, 505]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [1137, 418, 1383, 507],
+          "penalty": [1137, 508, 1383, 536]
+        }
+      ]
+    },
+    {
+      "file": ".dev/assets/screens/Снимок экрана 2026-12-28 162111.png",
+      "offset_xy": [-167, -92],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "uncommon",
+          "main": [231, 345, 477, 434],
+          "penalty": [231, 435, 477, 463]
+        },
+        {
+          "column": 2,
+          "visible_row": 1,
+          "rarity": "uncommon",
+          "main": [533, 345, 779, 432],
+          "penalty": [533, 433, 779, 461]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [1137, 417, 1383, 504]
+        },
+        {
+          "column": 4,
+          "visible_row": 3,
+          "rarity": "legendary",
+          "main": [1137, 582, 1383, 669]
+        }
+      ]
+    },
+    {
+      "file": ".dev/assets/screens/Снимок экрана 2026-12-28 162127.png",
+      "offset_xy": [-74, -100],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "uncommon",
+          "main": [231, 345, 477, 498],
+          "penalty": [231, 499, 477, 527]
+        },
+        {
+          "column": 1,
+          "visible_row": 3,
+          "rarity": "uncommon",
+          "main": [231, 677, 477, 764],
+          "penalty": [231, 765, 477, 793]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [1137, 417, 1383, 504]
+        },
+        {
+          "column": 4,
+          "visible_row": 3,
+          "rarity": "legendary",
+          "main": [1137, 582, 1383, 669]
+        }
+      ]
+    },
+    {
+      "file": ".dev/assets/screens/Снимок экрана 2026-12-28 162133.png",
+      "offset_xy": [0, 0],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "uncommon",
+          "main": [231, 345, 477, 498],
+          "penalty": [231, 499, 477, 527]
+        },
+        {
+          "column": 1,
+          "visible_row": 3,
+          "rarity": "uncommon",
+          "main": [231, 677, 477, 764],
+          "penalty": [231, 765, 477, 793]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [1137, 417, 1383, 504]
+        },
+        {
+          "column": 4,
+          "visible_row": 3,
+          "rarity": "legendary",
+          "main": [1137, 582, 1383, 669]
+        }
+      ]
+    },
+    {
+      "file": ".dev/assets/screens/Снимок экрана 2026-12-28 173028.png",
+      "offset_xy": [-147, -85],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 2,
+          "rarity": "uncommon",
+          "main": [231, 418, 477, 505]
+        },
+        {
+          "column": 2,
+          "visible_row": 1,
+          "rarity": "eldritch",
+          "main": [533, 345, 779, 432]
+        },
+        {
+          "column": 2,
+          "visible_row": 2,
+          "rarity": "uncommon",
+          "main": [533, 511, 779, 598]
+        },
+        {
+          "column": 3,
+          "visible_row": 2,
+          "rarity": "eldritch",
+          "main": [835, 417, 1081, 504]
+        },
+        {
+          "column": 4,
+          "visible_row": 3,
+          "rarity": "rare",
+          "main": [1137, 490, 1383, 577]
+        }
+      ]
+    },
+    {
+      "file": ".dev/assets/screens/Снимок экрана 2026-12-28 173042.png",
+      "offset_xy": [0, 0],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 2,
+          "rarity": "uncommon",
+          "main": [231, 418, 477, 505]
+        },
+        {
+          "column": 2,
+          "visible_row": 1,
+          "rarity": "eldritch",
+          "main": [533, 345, 779, 432]
+        },
+        {
+          "column": 2,
+          "visible_row": 2,
+          "rarity": "uncommon",
+          "main": [533, 510, 779, 597]
+        },
+        {
+          "column": 3,
+          "visible_row": 2,
+          "rarity": "eldritch",
+          "main": [835, 417, 1081, 504]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [1137, 417, 1383, 504]
+        }
+      ]
+    },
+    {
+      "file": ".dev/assets/screens/Снимок экрана 2026-12-28 195535.png",
+      "offset_xy": [0, 0],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 2,
+          "rarity": "eldritch",
+          "main": [231, 417, 477, 504]
+        },
+        {
+          "column": 2,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [533, 345, 779, 432]
+        },
+        {
+          "column": 2,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [533, 510, 779, 597]
+        },
+        {
+          "column": 3,
+          "visible_row": 2,
+          "rarity": "eldritch",
+          "main": [835, 417, 1081, 504]
+        },
+        {
+          "column": 3,
+          "visible_row": 3,
+          "rarity": "common",
+          "main": [835, 583, 1081, 669]
+        },
+        {
+          "column": 4,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [1137, 345, 1383, 432],
+          "penalty": [1137, 433, 1383, 461]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "eldritch",
+          "main": [1137, 539, 1383, 626]
+        },
+        {
+          "column": 4,
+          "visible_row": 3,
+          "rarity": "common",
+          "main": [1137, 704, 1383, 791]
+        }
+      ]
+    },
+    {
+      "file": ".dev/assets/zones/Screen lock 1.png",
+      "offset_xy": [0, 0],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "eldritch",
+          "main": [231, 345, 477, 432]
+        },
+        {
+          "column": 2,
+          "visible_row": 2,
+          "rarity": "legendary",
+          "main": [533, 417, 779, 504]
+        },
+        {
+          "column": 3,
+          "visible_row": 2,
+          "rarity": "uncommon",
+          "main": [835, 417, 1081, 506],
+          "penalty": [835, 507, 1081, 535]
+        },
+        {
+          "column": 4,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [1137, 345, 1383, 432]
+        }
+      ]
+    },
+    {
+      "file": ".dev/assets/zones/Screen lock 2.png",
+      "offset_xy": [0, 0],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "eldritch",
+          "main": [231, 345, 477, 432]
+        },
+        {
+          "column": 2,
+          "visible_row": 2,
+          "rarity": "legendary",
+          "main": [533, 417, 779, 504]
+        },
+        {
+          "column": 3,
+          "visible_row": 2,
+          "rarity": "uncommon",
+          "main": [835, 417, 1081, 506],
+          "penalty": [835, 507, 1081, 535]
+        },
+        {
+          "column": 4,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [1137, 345, 1383, 432]
+        }
+      ]
+    },
+    {
+      "file": ".local/after6.png",
+      "offset_xy": [0, 0],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 3,
+          "rarity": "common",
+          "main": [231, 491, 477, 580]
+        },
+        {
+          "column": 2,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [533, 345, 779, 433]
+        },
+        {
+          "column": 3,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [835, 418, 1081, 504]
+        },
+        {
+          "column": 4,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [1137, 345, 1383, 431]
+        }
+      ]
+    },
+    {
+      "file": ".local/calibration.png",
+      "offset_xy": [0, 0],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [231, 345, 477, 432]
+        },
+        {
+          "column": 1,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [231, 511, 477, 600]
+        },
+        {
+          "column": 2,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [533, 345, 779, 434]
+        },
+        {
+          "column": 3,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [835, 345, 1081, 432]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [1137, 418, 1383, 505]
+        }
+      ]
+    },
+    {
+      "file": ".local/trace1798494581162053800/0.png",
+      "offset_xy": [0, 0],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [231, 345, 477, 432]
+        },
+        {
+          "column": 1,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [231, 511, 477, 600]
+        },
+        {
+          "column": 2,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [533, 345, 779, 434]
+        },
+        {
+          "column": 3,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [835, 345, 1081, 432]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [1137, 418, 1383, 505]
+        }
+      ]
+    },
+    {
+      "file": ".local/trace1798494581162053800/1.png",
+      "offset_xy": [0, 0],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [231, 345, 477, 432]
+        },
+        {
+          "column": 1,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [231, 511, 477, 600]
+        },
+        {
+          "column": 2,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [533, 345, 779, 434]
+        },
+        {
+          "column": 3,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [835, 345, 1081, 432]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [1137, 418, 1383, 505]
+        }
+      ]
+    },
+    {
+      "file": ".local/trace1798494581162053800/2.png",
+      "offset_xy": [0, 0],
+      "cards": [
+        {
+          "column": 1,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [231, 345, 477, 432]
+        },
+        {
+          "column": 1,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [231, 511, 477, 600]
+        },
+        {
+          "column": 2,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [533, 345, 779, 434]
+        },
+        {
+          "column": 3,
+          "visible_row": 1,
+          "rarity": "common",
+          "main": [835, 345, 1081, 432]
+        },
+        {
+          "column": 4,
+          "visible_row": 2,
+          "rarity": "common",
+          "main": [1137, 418, 1383, 505]
+        }
+      ]
+    }
+  ]
+}

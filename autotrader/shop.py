@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from enum import Enum
 
+SHARD = "Aghanim's Shard"
 
 class Purchase(Enum):
     INCLUDED = "Свиток в выкупе"
@@ -35,8 +36,27 @@ class Offer:
     enabled: bool = True
     owned: bool = False
     has_recipe: bool | None = None
+    owned_count: int = 0
+    pinned: bool | None = False
+    recipe_owned: bool = False
+
+    @property
+    def is_shard(self):
+        return self.name.replace("’", "'").casefold() == SHARD.casefold()
+
+    @property
+    def needs_scroll_click(self):
+        return not self.is_shard and self.has_recipe is False and not self.recipe_owned
+
+    @property
+    def pin_status(self):
+        if self.pinned is None:
+            return "Пин не распознан"
+        return "Закреплено" if self.pinned else ""
 
     def reason(self, gold):
+        if self.pin_status:
+            return self.pin_status
         if not self.enabled:
             return "Исключён"
         if self.owned:
