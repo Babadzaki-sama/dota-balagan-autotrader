@@ -20,10 +20,8 @@ def normalize(digit, size):
     return a / max(1., a.max())
 
 
-def price_glyphs(header):
-    if header.shape[0] < 43:
-        return []
-    r,g,b = header[21:44,67:215].astype('i2').transpose(2,0,1)
+def _price_glyphs(strip):
+    r,g,b = strip.astype('i2').transpose(2,0,1)
     gold = (r>170) & (g>125) & (g-b>45) & (r-b>80)
     red = (r>160) & (r-g>95) & (r-b>85)
     coins = [(i,j) for i,j in runs(gold) if 17<=j-i<=24]
@@ -71,7 +69,17 @@ def recognize(digit, family):
 
 
 def current_price(header):
-    values = [recognize(d,'price') for d in price_glyphs(header)]
+    if header.shape[0] < 43:
+        return None
+    strip = header[21:44,67:215]
+    return _cached_price(strip.shape, np.ascontiguousarray(strip).tobytes())
+
+
+@lru_cache(maxsize=64)
+def _cached_price(shape, data):
+    # Shard and component prices include red digits and discount arrows.
+    strip = np.frombuffer(data, dtype=np.uint8).reshape(shape)
+    values = [recognize(d,'price') for d in _price_glyphs(strip)]
     if not values or None in values or (len(values)>1 and values[0]==0):
         return None
     return int(''.join(map(str,values)))

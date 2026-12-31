@@ -3,12 +3,14 @@ from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageGrab
+from PIL import Image
 
 from .catalog import key, recipes
 from .inventory import CENTERS as SLOTS, STASH, purchase_slots, sale_order, sell_point, slot_point
+from .menu import MenuFrame, menu_box, menu_highlighted, menu_target
 from .shop import choose
-from .vision import CENTERS, HUD, gold_mask, icon, pixels, runs, HUD_TEMPLATES, matching_scroll, shard_price
+from .screen import CLIENT_SIZE, grab
+from .vision import CENTERS, HUD, gold_mask, icon, pixels, runs, matching_scroll, shard_price
 
 
 class Stop(RuntimeError):
@@ -19,6 +21,14 @@ class FrameNotReady(Stop):
     """A transient HUD state. Only the screenshot may be retried."""
 
 
+class UnstableInventory(FrameNotReady):
+    """A protected icon may be obscured. Never accept a new baseline."""
+
+
+class InventoryHidden(FrameNotReady):
+    """A tooltip or menu may temporarily cover the HUD frame."""
+
+
 class NoOffer(Stop):
     """No purchase started. A single pass may continue to the next column."""
 
@@ -27,6 +37,16 @@ MIN_CLICK_DELAY = .05
 LOCK_CHECK_DELAY = .175
 BUTTON_HOLD = .025
 NEUTRAL = (1410,760)
+CURSOR_TOLERANCE = 2
+
+
+def check_cursor(dest, *, after=False):
+    import win32api as api
+    x, y = api.GetCursorPos()
+    dx, dy = x - dest[0], y - dest[1]
+    if max(abs(dx), abs(dy)) > CURSOR_TOLERANCE:
+        stage = " после клика" if after else ""
+        raise Stop(f"Курсор сместился{stage} на ({dx}, {dy}) пикс.")
 
 
 def candidate(reading, allowed, occupied=()):
@@ -97,82 +117,23 @@ def window():
     h = gui.FindWindow("SDL_app", "Dota 2")
     if not h or gui.GetForegroundWindow() != h or gui.IsIconic(h):
         raise Stop("Dota 2 должна быть на переднем плане")
-    if gui.GetClientRect(h)[2:] != (1920, 1080):
+    if gui.GetClientRect(h)[2:] != CLIENT_SIZE:
         raise Stop("Для управления нужно окно игры 1920 × 1080")
     return gui.ClientToScreen(h, (0, 0))
 
 
 def capture(box=None):
     x, y = window()
-    left,top,right,bottom = box or (0,0,1920,1080)
-    frame = ImageGrab.grab((x+left, y+top, x+right, y+bottom), all_screens=True)
+    left,top,right,bottom = box or (0,0,*CLIENT_SIZE)
+    if not (0 <= left < right <= CLIENT_SIZE[0] and 0 <= top < bottom <= CLIENT_SIZE[1]):
+        raise Stop("Область захвата выходит за пределы окна Dota 2")
+    frame = grab((x+left, y+top, x+right, y+bottom))
     if window() != (x,y) or frame.size != (right-left,bottom-top):
         raise Stop("Положение окна изменилось")
     return frame
 
 
 MENU = {"lock": "Отключить сборку", "unlock": "Включить сборку", "sell": "Продать"}
-
-
-def menu_label(command):
-    return HUD_TEMPLATES[command]
-
-
-def correlation(crops, template):
-    centered = crops - crops.mean(axis=(-2,-1),keepdims=True)
-    norm = np.sqrt((centered**2).sum((-2,-1)) * (template**2).sum())
-    return (centered*template).sum((-2,-1)) / np.maximum(norm,1)
-
-
-def menu_box(slot, dx=0):
-    x,y = slot_point(slot,dx)
-    return x-242, y-210, min(x+230,1920), min(y+150,1080)
-
-
-def menu_target(a, slot, command, dx=0, *, cropped=False):
-    x0,y0,x1,y1 = menu_box(slot,dx)
-    zone = (a if cropped else a[y0:y1,x0:x1]).mean(2)
-    # Stash menus may flip left and have a different number/order of rows.
-    anchor = menu_label(command if slot in STASH else "header")
-    if any(n < m for n,m in zip(zone.shape,anchor.shape)):
-        return None
-    windows = np.lib.stride_tricks.sliding_window_view(zone,anchor.shape)
-    ink = np.argwhere(anchor > 85)[::7]
-    votes = np.zeros(windows.shape[:2],dtype=np.uint16)
-    for row,col in ink:
-        votes += windows[:,:,row,col] > 115
-    candidates = votes >= .68*len(ink)
-    width = anchor.shape[1]
-    for row,col in ((0,0),(0,width//2),(15,10),(15,3*width//4),(0,width-1)):
-        candidates &= windows[:,:,row,col] < 110
-    if not 0 < candidates.sum() <= 350:
-        return None
-    scores = correlation(windows[candidates],anchor)
-    if scores.max() < .8 or (scores >= .8).sum() != 1:
-        return None
-    row,col = np.argwhere(candidates)[scores.argmax()]
-    if slot in STASH:
-        # «Отключить сборку» also matches «Включить сборку» at a shifted x.
-        # A real command starts after the empty left gutter.
-        if col < 7 or zone[row:row+16,col-7:col].max() > 125:
-            return None
-    else:
-        row += 80 if command == "sell" else 40
-    template = menu_label(command)
-    height,width = template.shape
-    crop = zone[row:row+height,col:col+width]
-    if crop.shape != template.shape or np.percentile(crop,95) < 140:
-        return None
-    if correlation(crop,template) < .82:
-        return None
-    return int(x0+col+width//2),int(y0+row+8)
-
-
-def menu_highlighted(a, point):
-    x,y = point
-    # The hovered row in the 1080p HUD is grey-blue, the other rows almost black.
-    color = np.median(a[y-10:y+10,x-15:x+45],axis=(0,1))
-    return np.max(np.abs(color-(72,79,92))) < 23
 
 
 def free_recipe(a, cx, reader, *, origin=(0,0)):
@@ -217,7 +178,7 @@ def inventory_offset(a):
     found = [int(x)+1210 for x in np.flatnonzero(edge)
              if x >= 12 and band[0,x-12:x+1].mean() > 100 and band[1:,x-2].mean() < 55]
     if len(found) != 1:
-        raise FrameNotReady("Не найдена рамка инвентаря. Закройте меню и подсказки")
+        raise InventoryHidden("Не найдена рамка инвентаря. Закройте меню и подсказки")
     return found[0]-1303
 
 
@@ -250,8 +211,9 @@ def stash_image(a, i):
     return a[908:932,x-16:x+16].astype("i2")
 
 
-def occupied_slots(a):
-    dx = inventory_offset(a)
+def occupied_slots(a, dx=None):
+    if dx is None:
+        dx = inventory_offset(a)
     occupied = {i for i in SLOTS if not empty_slot(a,i,dx)}
     for i in STASH:
         v = stash_image(a,i)
@@ -260,8 +222,8 @@ def occupied_slots(a):
     return frozenset(occupied)
 
 
-def personal_slots(a):
-    return occupied_slots(a)
+def personal_slots(a, dx=None):
+    return occupied_slots(a, dx)
 
 
 def personal_recipes(a, reading, occupied):
@@ -292,12 +254,16 @@ def _added_lock(old, new, stash):
     return np.abs(new[visible]-old[visible]).mean() <= (13 if stash else 19)
 
 
-def changed_slots(before, after, *, confirmed_locks=()):
+def changed_slots(before, after, *, confirmed_locks=(), after_dx=None, slots=None):
     dx = inventory_offset(before)
-    if inventory_offset(after) != dx:
+    if after_dx is None:
+        after_dx = inventory_offset(after)
+    if after_dx != dx:
         raise Stop("Положение инвентаря изменилось")
-    changed = {i for i in SLOTS if np.abs(slot_image(before,i,dx)-slot_image(after,i,dx)).mean() > 19}
-    changed.update(i for i in STASH if np.abs(stash_image(before,i)-stash_image(after,i)).mean() > 13)
+    main = SLOTS if slots is None else SLOTS.keys() & slots
+    stash = STASH if slots is None else STASH.keys() & slots
+    changed = {i for i in main if np.abs(slot_image(before,i,dx)-slot_image(after,i,dx)).mean() > 19}
+    changed.update(i for i in stash if np.abs(stash_image(before,i)-stash_image(after,i)).mean() > 13)
     for i in changed.intersection(confirmed_locks):
         old, new = ((stash_image(before,i), stash_image(after,i)) if i in STASH
                     else (slot_image(before,i,dx), slot_image(after,i,dx)))
@@ -308,10 +274,13 @@ def changed_slots(before, after, *, confirmed_locks=()):
 
 def new_slots(initial, current, protected, *, confirmed_locks=()):
     """Only a transition from an empty to a filled cell can authorize a sale."""
-    occupied = occupied_slots(current)
-    changed = changed_slots(initial,current,confirmed_locks=confirmed_locks)
-    if not protected <= occupied or changed & protected:
-        raise Stop("Изменились личные ячейки. Продажа отменена")
+    dx = inventory_offset(current)
+    occupied = occupied_slots(current, dx)
+    changed = changed_slots(initial,current,confirmed_locks=confirmed_locks,after_dx=dx)
+    if not protected <= occupied:
+        raise Stop(f"Освободились защищённые ячейки {sorted(protected-occupied)}. Продажа отменена")
+    if changed & protected:
+        raise UnstableInventory(f"Изменились личные ячейки {sorted(changed & protected)}. Продажа отменена")
     added = occupied - protected
     if changed != added:
         raise FrameNotReady("Жду устойчивые иконки новых предметов")
@@ -326,6 +295,11 @@ def has_gaps(occupied):
 
 
 class Live:
+    scroll_attempts = 1
+    scroll_threshold = 846
+    recipe_bottom = 846
+    confirm_recipe = False
+
     def __init__(self, reader, cancelled, report, delay, *, verify_lock=None):
         self.reader, self.cancelled, self.report = reader, cancelled, report
         self.verify_lock = verify_lock
@@ -371,9 +345,8 @@ class Live:
         import win32con as con
         self.park_from = None
         dest = self.move_to(point)
-        self.wait(MIN_CLICK_DELAY if menu_row else (.02 if self.maximum else .045))
-        if api.GetCursorPos() != dest:
-            raise Stop("Курсор сместился")
+        self.wait(MIN_CLICK_DELAY if menu_row or wheel else (.02 if self.maximum else .045))
+        check_cursor(dest)
         if wheel:
             api.mouse_event(con.MOUSEEVENTF_WHEEL,0,0,-360,0)
         else:
@@ -387,8 +360,7 @@ class Live:
                 api.mouse_event(up,0,0,0,0)
         self.wait(right_delay if right else MIN_CLICK_DELAY)
         if not right and point != NEUTRAL:
-            if api.GetCursorPos() != dest:
-                raise Stop("Курсор сместился после клика")
+            check_cursor(dest, after=True)
             if menu_row:
                 self.park_from = dest
             else:
@@ -398,13 +370,12 @@ class Live:
 
     def frame(self):
         self.guard()
-        image = capture()
-        a = pixels(image)
+        a = pixels(capture())
         try:
-            reading = self.reader.read(image)
+            reading = self.reader.read(a)
         except ValueError as exc:
             raise FrameNotReady(f"Лавка не читается • {exc}") from exc
-        if reading.recipe_icons:
+        if any(patch is not None for patch in reading.recipe_icons):
             protected = self.baseline_slots if self.baseline is not None else personal_slots(a)
             reading = personal_recipes(a,reading,protected)
         if reading != self.last_reading:
@@ -418,7 +389,7 @@ class Live:
     def locate_menu(self, slot, command):
         x,y = slot_point(slot,self.dx)
         checking = command == "unlock"
-        box = menu_box(slot,self.dx) if checking or not self.maximum else None
+        box = menu_box(slot,self.dx)
         if checking:
             self.click((x,y), right=True, right_delay=LOCK_CHECK_DELAY)
         else:
@@ -427,26 +398,27 @@ class Live:
         attempts = 0
         def read():
             nonlocal previous, attempts
-            image = capture(box) if box else capture()
+            image = capture(box)
             a = pixels(image)
-            target = menu_target(a,slot,command,self.dx,cropped=bool(box))
+            menu = MenuFrame(a, slot, self.dx, cropped=True)
+            target = menu.target(command)
             if checking and target:
                 # Seeing “Enable combining” confirms the lock. Never click it.
                 return target
             if target and target != previous:
                 self.move_to(target)
             if target and target == previous:
-                local = (target[0]-box[0],target[1]-box[1]) if box else target
+                local = (target[0]-box[0], target[1]-box[1])
                 if menu_highlighted(a,local):
                     if self.maximum:
-                        sell = target if command=="sell" else menu_target(a,slot,"sell",self.dx)
+                        sell = target if command=="sell" else menu.target("sell")
                         if sell:
                             self.sell_targets[slot] = sell
                     return target
             previous = target
             attempts += 1
             if attempts == 12:
-                self.save_menu(image if box else image.crop(menu_box(slot,self.dx)))
+                self.save_menu(image)
             raise FrameNotReady(f"Жду команду «{MENU[command]}»")
 
         target = self.read_when_ready(f"Ячейка {slot}",(),read,
@@ -480,23 +452,62 @@ class Live:
     def read_when_ready(self, label, slots, read, *, retry_delay=None):
         """Only retry a read, never a purchase, sale or scroll click."""
         attempt = 0
+        unstable = 0
         while True:
             try:
                 return read()
             except FrameNotReady as exc:
                 attempt += 1
+                if isinstance(exc, UnstableInventory):
+                    unstable += 1
+                    if unstable >= 3:
+                        raise Stop(str(exc)) from exc
                 if self.park_from is not None:
-                    import win32api as api
-                    if api.GetCursorPos() != self.park_from:
-                        raise Stop("Курсор сместился")
+                    check_cursor(self.park_from, after=True)
                     self.move_to(NEUTRAL)
                     self.park_from = None
+                elif isinstance(exc, InventoryHidden) and self.baseline is None and attempt == 1:
+                    # Clear an initial hover without clicking or repositioning on every retry.
+                    self.move_to(NEUTRAL)
                 if attempt == 5:
                     info = f" • ячейки {sorted(slots)}" if slots else ""
-                    self.report("log", f"{label} • {exc}{info}. Жду без повторного клика. F8 — стоп.")
+                    self.report("log", f"{label} • {exc}{info}. Проверяю следующий кадр. F8 — стоп.")
                 # Keep fast frames fast. Back off on long waits; F8 interrupts Event.wait.
                 self.wait(retry_delay if retry_delay is not None else
                           .2 if attempt > 12 else (.02 if self.maximum else .05))
+
+    def scroll_to_recipe(self, x, item, find, already_rolled):
+        """Retry wheel input only. No mouse actions inside a retried observation."""
+        for attempt in range(1, self.scroll_attempts + 1):
+            if already_rolled and already_rolled():
+                return None
+            self.report("log", f"{item.name} • прокрутка вниз {attempt}/{self.scroll_attempts}")
+            self.click((x,680), wheel=True)
+            previous = None
+            misses = 0
+            more = attempt < self.scroll_attempts
+            # A short list may already be at its end. Accept only a fully
+            # visible, stationary icon after exhausting the wheel attempts.
+            limit = self.scroll_threshold if more else self.recipe_bottom
+
+            def settled():
+                nonlocal previous, misses
+                last, previous = previous, find()
+                if previous is None or previous[1] >= limit:
+                    misses += 1
+                    if misses % 4 == 0 and (more or (already_rolled and already_rolled())):
+                        return None
+                elif previous == last:
+                    return previous
+                else:
+                    misses = 0
+                raise FrameNotReady("Жду бесплатный свиток после прокрутки")
+
+            point = self.read_when_ready(item.name, (), settled)
+            if point is not None:
+                # A late refresh can put another free scroll in this column.
+                return None if already_rolled and already_rolled() else point
+        return None
 
     def buy_scroll(self, x, item, *, already_rolled=None):
         # Only the icon and zero-price strip fit in this crop.
@@ -509,30 +520,16 @@ class Live:
 
         point = find()
         if point is None:
-            # Give a newly revealed scroll one more frame before moving the list.
             self.wait(.05)
             point = find()
-        if point is None:
-            if already_rolled and already_rolled():
-                self.report("log",f"{item.name} • столбец уже сменился, свиток не покупаю")
-                return
-            self.report("log",f"{item.name} • тип 2, свиток не виден, прокручиваю столбец вниз")
-            self.click((x,680),wheel=True)
-            previous = None
-            misses = 0
-            def settled():
-                nonlocal previous,misses
-                last, previous = previous, find()
-                if previous is None and already_rolled:
-                    misses += 1
-                    if misses % 4 == 0 and already_rolled():
-                        return None
-                if previous is None or previous != last:
-                    raise FrameNotReady("Жду бесплатный свиток после прокрутки")
-                return previous
-            point = self.read_when_ready(item.name,(),settled)
+        if point is not None and self.confirm_recipe and point[1] < self.scroll_threshold:
+            self.wait(.05)
+            if find() != point:
+                point = None
+        if point is None or point[1] >= self.scroll_threshold:
+            point = self.scroll_to_recipe(x, item, find, already_rolled)
             if point is None:
-                self.report("log",f"{item.name} • после прокрутки столбец уже сменился")
+                self.report("log", f"{item.name} • столбец уже сменился, свиток не покупаю")
                 return
         self.report("log",f"Свиток за 0 • клик по иконке {point}")
         self.click(point)
@@ -684,18 +681,20 @@ class Live:
         initial, before = self.frame()
         self.dx = inventory_offset(initial)
         if self.baseline is None:
-            occupied = personal_slots(initial)
+            occupied = occupied_slots(initial, self.dx)
             self.baseline, self.baseline_slots = initial, occupied
             self.report("inventory", occupied)
             if occupied:
                 self.report("log", f"Защищены ячейки {sorted(occupied)}")
         else:
             occupied = self.baseline_slots
-            current = occupied_slots(initial)
-            if current != occupied or changed_slots(self.baseline,initial):
+            current = occupied_slots(initial, self.dx)
+            if current != occupied or changed_slots(self.baseline,initial,after_dx=self.dx):
                 if not self.maximum and self.park_from is not None:
                     # Let read_when_ready clear a possible hover on the last menu row.
                     raise FrameNotReady("Жду исходный вид инвентаря")
+                if occupied and occupied <= current:
+                    raise UnstableInventory("Личные вещи изменились между циклами")
                 raise Stop("Личные вещи изменились между циклами")
             if self.previous_gold is not None and before.gold < self.previous_gold:
                 raise Stop(f"Баланс не восстановлен. Было {self.previous_gold}, стало {before.gold}")

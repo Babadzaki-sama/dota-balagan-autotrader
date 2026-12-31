@@ -1,6 +1,7 @@
 """Pixel recognition for the 1080p Russian HUD. All coordinates are client-local."""
 import json
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -24,13 +25,22 @@ with np.load(ROOT / "data/hud_templates.npz", allow_pickle=False) as data:
 with np.load(ROOT / "data/component_features.npz", allow_pickle=False) as data:
     SHARD_ICON = data["shard"].astype("f")
 
+_PIN_SHAPES = tuple(np.roll(HUD_TEMPLATES["pin"], shift, axis=1) for shift in (0, -1, 1))
+_DIGITS = HUD_TEMPLATES["digits"]
+_OTHER_DIGITS = _DIGITS[:, None] != _DIGITS[None, :]
+_OWNED = HUD_TEMPLATES["owned"]
+_OWNED_INK = int(_OWNED.sum())
+_OWNED_ERROR_LIMIT = 85
+
 
 def sample(tag):
     return next((ZONES if tag.startswith("lock") else SCREENS).glob(f"*{tag}.png"))
 
 
 def pixels(image):
-    return np.asarray(image.convert("RGB"))
+    if isinstance(image, np.ndarray):
+        return image
+    return np.asarray(image if image.mode == "RGB" else image.convert("RGB"))
 
 
 def gold_mask(a):
@@ -57,7 +67,7 @@ def origin(a):
     raise ValueError("Не найдены четыре столбца лавки. Нужен масштаб интерфейса 1080p.")
 
 
-def glyphs(mask, balance=False):
+def _glyph_masks(mask, balance):
     spans = runs(mask)
     coins = [i for i,(left,right) in enumerate(spans)
              if (26 <= right-left <= 36 if balance else 19 <= right-left <= 24)]
@@ -73,10 +83,35 @@ def glyphs(mask, balance=False):
         height = rows[-1]-rows[0]+1
         if not (14 <= height <= 21 if balance else 10 <= height <= 15):
             return []
-        crop = digit[rows[0]:rows[-1]+1]
-        result.append(np.asarray(Image.fromarray(crop.astype('uint8')*255).resize((12,18)),
-                                 dtype=np.float32) / 255)
+        result.append(digit[rows[0]:rows[-1]+1])
     return result
+
+
+@lru_cache(maxsize=256)
+def _read_digit(shape, data):
+    """Unchanged glyphs also recur in prices we have never seen before."""
+    crop = np.frombuffer(data, dtype=np.uint8).reshape(shape)
+    glyph = np.asarray(Image.fromarray(crop * 255).resize((12,18)), dtype=np.float32) / 255
+    errors = np.abs(HUD_TEMPLATES["templates"] - glyph).mean((1,2))
+    i = errors.argmin()
+    if errors[i] > .225 or errors[_OTHER_DIGITS[i]].min() < errors[i] + .012:
+        return None
+    return _DIGITS[i]
+
+
+@lru_cache(maxsize=256)
+def _read_number(shape, packed, balance):
+    # Cache the exact mask, including coin position. Price and balance have
+    # different rules; a missing or unreadable value never inherits a past price.
+    height, width = shape
+    mask = np.unpackbits(np.frombuffer(packed, dtype=np.uint8), count=height*width).reshape(shape)
+    chars = []
+    for crop in _glyph_masks(mask, balance):
+        char = _read_digit(crop.shape, crop.tobytes())
+        if char is None:
+            return None
+        chars.append(char)
+    return int("".join(chars)) if chars else None
 
 
 def price_area(a, x, y):
@@ -108,6 +143,28 @@ def owned_text(crop):
     return (r < 9) & (g >= 32) & (g <= 56) & (b < 11)
 
 
+@lru_cache(maxsize=64)
+def _owned_matches(shape, packed):
+    """Count exact binary template hits. Faded colour checks still use the live image."""
+    height, width = shape
+    mask = np.unpackbits(np.frombuffer(packed, dtype=np.uint8), count=height*width).reshape(shape)
+    h, w = _OWNED.shape
+    # A window cannot match if even the full row band has too little ink.
+    # At most h*(width-w) extra pixels can lie outside the template.
+    sums = np.empty(height + 1, dtype=np.int32)
+    sums[0] = 0
+    np.cumsum(mask.sum(axis=1), out=sums[1:])
+    excess = sums[h:] - sums[:-h] - _OWNED_INK
+    rows = np.flatnonzero((excess > -_OWNED_ERROR_LIMIT) &
+                          (excess < _OWNED_ERROR_LIMIT + h*(width-w)))
+    if not rows.size:
+        return 0
+    windows = np.lib.stride_tricks.sliding_window_view(mask, _OWNED.shape)
+    errors = (windows[rows] != _OWNED).sum(axis=(2,3))
+    hits = rows[(errors < _OWNED_ERROR_LIMIT).any(axis=1)]
+    return 1 + int((np.diff(hits) > 12).sum()) if hits.size else 0
+
+
 def recipe_panel(cards):
     """Find the centred 52 × 38 parchment frame, distinct from left-hand part icons."""
     # A four-digit price moves the icon left. Look for its two black horizontal
@@ -131,11 +188,19 @@ def recipe_panel(cards):
 
 
 def recipe_signature(rgb):
+    return _signature(rgb.shape, np.ascontiguousarray(rgb).tobytes())
+
+
+@lru_cache(maxsize=128)
+def _signature(shape, data):
     # The backpack desaturates items and the shop dims unavailable scrolls.
+    rgb = np.frombuffer(data, dtype=np.uint8).reshape(shape)
     gray = Image.fromarray(rgb).convert("L").resize((24,16))
     v = np.asarray(gray,dtype=np.float32)[1:-1,2:-2].copy()
     v -= v.mean()
-    return v / max(1,float(np.linalg.norm(v)))
+    v /= max(1,float(np.linalg.norm(v)))
+    v.setflags(write=False)
+    return v
 
 
 def matching_scroll(a, patch, occupied, dx):
@@ -165,8 +230,7 @@ def pin_state(a, x, dy):
     gold = (r > 175) & (g > 150) & (r-b > 10)
     if gold.sum() >= 15 and lavender.sum() < 120:
         shape = g > 150
-        if any((shape != np.roll(HUD_TEMPLATES["pin"],shift,axis=1)).sum() < 42
-               for shift in (0,-1,1)):
+        if any((shape != template).sum() < 42 for template in _PIN_SHAPES):
             return False
     return None
 
@@ -188,8 +252,6 @@ class Reader:
         for name, patch in {**HUD["icons"], **self.personal}.items():
             self.labels.append(name)
             self.icons.append(np.array(patch,dtype=np.float32))
-        self.templates = HUD_TEMPLATES["templates"]
-        self.digits = HUD_TEMPLATES["digits"]
         self.icons = np.stack(self.icons)
         # Ship the same 16 x 12 matching features used on the development machine.
         # A local icon cache can still override or extend the bundled set.
@@ -204,7 +266,8 @@ class Reader:
                         features[name] = np.asarray(img.convert("RGB").resize((88,64)).crop((5,5,83,59)).resize((16,12)))
         self.game_labels = list(features)
         self.game_icons = np.asarray(list(features.values()),dtype=np.float32)
-        self.owned = HUD_TEMPLATES["owned"]
+        self.owned_template = _OWNED.astype("f") - _OWNED.mean()
+        self.owned_norm = np.linalg.norm(self.owned_template)
 
     def learn(self, image, index, name):
         a = pixels(image)
@@ -228,36 +291,24 @@ class Reader:
         count = 0
         ink = strip.sum()
         if ink >= 80:
-            windows = np.lib.stride_tricks.sliding_window_view(strip, self.owned.shape)
-            hits = ((windows != self.owned).sum((2,3)) < 85).any(1)
-            rows = np.flatnonzero(hits)
-            if rows.size:
-                count = 1 + int((np.diff(rows) > 12).sum())
+            count = _owned_matches(strip.shape, np.packbits(strip).tobytes())
         if count or ink < 24 or left != 75 or cards.shape[1] < 255:
             return count
         # With faded labels the binary green mask loses strokes. Require both
         # a dim component header and the same lettering in the green channel.
-        template = self.owned.astype("f") - self.owned.mean()
-        norm = np.linalg.norm(template)
+        template = self.owned_template
         for y, owned in headers(cards[:,9:255]):
             if not owned:
                 continue
             area = cards[y+20:y+43,left:right,1].astype("f")
             views = np.lib.stride_tricks.sliding_window_view(area,template.shape)
             v = views - views.mean((2,3),keepdims=True)
-            scores = (v*template).sum((2,3)) / np.maximum(1, np.linalg.norm(v,axis=(2,3))*norm)
+            scores = (v*template).sum((2,3)) / np.maximum(1, np.linalg.norm(v,axis=(2,3))*self.owned_norm)
             count += int(scores.max() >= .70)
         return count
 
     def number(self, mask, balance=False):
-        chars = []
-        for glyph in glyphs(mask, balance):
-            errors = np.abs(self.templates - glyph).mean((1,2))
-            i = errors.argmin()
-            if errors[i] > .225 or errors[self.digits != self.digits[i]].min() < errors[i] + .012:
-                return None
-            chars.append(self.digits[i])
-        return int("".join(chars)) if chars else None
+        return _read_number(mask.shape, np.packbits(mask).tobytes(), balance)
 
     def offer_price(self, a, x, dy):
         price = self.number(price_area(a, x, dy))

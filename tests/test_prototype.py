@@ -120,7 +120,7 @@ class VisionTests(unittest.TestCase):
         with (patch.object(live,"click") as click, patch.object(live,"wait"),patch.object(live,"move_to"),
               patch("autotrader.play.menu_highlighted",return_value=True),
               patch("autotrader.play.capture",return_value=Image.new("RGB",(1,1))),
-              patch("autotrader.play.menu_target",side_effect=[None,point,None,point,point])):
+              patch("autotrader.play.MenuFrame.target",side_effect=[None,point,None,point,point])):
             live.menu(1,"lock")
             self.assertEqual(click.call_args_list,[call((1150,962),right=True),call(point,menu_row=True)])
 
@@ -242,7 +242,7 @@ class ControlTests(unittest.TestCase):
                       patch.object(live,"guard",return_value=(0,0)),
                       patch.object(live,"wait",side_effect=waits.append),
                       patch("autotrader.play.capture",side_effect=capture_menu),
-                      patch("autotrader.play.menu_target",side_effect=[None,target])):
+                      patch("autotrader.play.MenuFrame.target",side_effect=[None,target])):
                     live.menu(1,"unlock")
                 self.assertEqual(scans,[.175,.175])
                 self.assertEqual(waits.count(.175),2)

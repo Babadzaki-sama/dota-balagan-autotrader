@@ -278,7 +278,7 @@ class ReleaseWindowTests(unittest.TestCase):
         with (patch("autotrader.app.Reader"), patch("autotrader.app.logging.getLogger"),
               patch.object(App, "log"), patch.object(root, "after")):
             app = App(root)
-        self.assertEqual(root.title(), "Бурмалган безумия • Autotrader | Release v 1.2.0")
+        self.assertEqual(root.title(), "Бурмалган безумия • Autotrader | Release v 1.3.0")
         self.assertEqual([app.tabs.tab(i,"text") for i in range(2)],["Лавка","Дополнительные настройки"])
         advanced = root.nametowidget(app.tabs.tabs()[1])
         self.assertIs(app.lock_button.master,advanced)

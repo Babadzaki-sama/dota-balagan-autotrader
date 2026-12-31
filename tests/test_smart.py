@@ -138,7 +138,7 @@ class Session(TestCase):
         self.live = SmartBuyer(None,Event(),Mock(),.125)
         self.live.baseline_slots = frozenset({2})
         self.live.stock = {}
-        for method in ('click','menu','verify_new','check_main_icon','inventory_delta','frame'):
+        for method in ('click','menu','verify_new','check_main_icon','inventory_delta','frame','wait'):
             setattr(self.live,method,Mock())
         self.live.inventory_delta.return_value = set()
 
@@ -169,7 +169,7 @@ class Session(TestCase):
         if not scroll:
             actual.remove(15)
         with (patch('autotrader.smart.new_slots',return_value=actual),
-              patch('autotrader.smart.changed_slots',return_value={12,13,14,15}),
+              patch('autotrader.smart.changed_slots',side_effect=lambda *args, slots, **kw: {12,13,14,15} & slots),
               patch('autotrader.smart.monotonic',side_effect=[0,3.1]),
               patch('autotrader.play.free_recipe',return_value=(634,528)),
               patch('autotrader.play.capture',return_value=strip)):
@@ -406,6 +406,7 @@ class LockOverlayTests(TestCase):
             self.locked[912:919,x+3:x+10] = 190
         self.buyer = SmartBuyer(None,Event(),Mock(),.125)
         self.buyer.menu = Mock()
+        self.buyer.wait = Mock()
         self.buyer.baseline_slots = self.gear
         self.buyer.baseline = board(self.gear)
         self.buyer.stock = {i:part('Claymore') for i in range(4,16)}
@@ -494,7 +495,7 @@ class LockOverlayTests(TestCase):
         self.assertEqual(sum(c.args[1]=='sell' for c in self.buyer.menu.call_args_list),8)
 
     def test_persistent_retained_icon_change_stops_and_names_slot(self):
-        with patch('autotrader.smart.monotonic',side_effect=[0,3.1]):
+        with patch('autotrader.smart.monotonic',side_effect=[0,0,3.1]):
             with self.assertRaisesRegex(Stop,r'сохранённых компонентов в ячейках \[8\]'):
                 self.dragon_lance_sale(persistent=True)
         self.assertEqual(sum(c.args[1]=='sell' for c in self.buyer.menu.call_args_list),8)
@@ -517,7 +518,7 @@ class LockOverlayTests(TestCase):
         buyer.start_gold = now.gold
         with (patch.object(buyer,"inventory_frame",return_value=initial),
               patch("autotrader.smart.read_column",return_value=fresh),
-              patch("autotrader.smart.monotonic",side_effect=[0,1,3.5])):
+              patch("autotrader.smart.monotonic",side_effect=[0,0,1,3.5])):
             buyer.release(initial,before,[old])
 
     def test_locked_part_needed_by_new_offer_is_reused_after_two_frames(self):

@@ -6,15 +6,48 @@ import numpy as np
 
 from .catalog import EVENT, key
 from .inventory import sale_order
-from .play import (Live, Stop, FrameNotReady, changed_slots, inventory_offset,
+from .play import (Live, Stop, FrameNotReady, changed_slots, free_recipe, inventory_offset,
                    matches_repricing, new_slots, personal_slots, personal_recipes)
 from .smart_plan import Held, assign_slots, keep_slots, plans, read_column, received_scroll
-from .vision import CENTERS, icon
+from .vision import CENTERS, icon, recipe_signature
 
 RELICS = frozenset(key(name) for group in ("antiques", "intermediates") for name in EVENT[group])
 
 
+def verify_payment(before, now, index, same):
+    """The shop may show the outstanding recipe price one frame before delivery."""
+    price = before.offers[index].price
+    spent = before.gold - now.gold
+    if spent == price:
+        return
+    if price > 0 and spent == 0:
+        raise FrameNotReady("Жду списание золота")
+    if same and 0 < spent < price and now.offers[index].price == price - spent:
+        raise FrameNotReady(f"Жду завершения покупки • списано {spent} из {price}")
+    if spent < 0 or same or not matches_repricing(before, now, index, spent):
+        raise Stop(f"F7 • вместо {price} списано {spent}. Проверьте покупки")
+
+
 class SmartBuyer(Live):
+    # F7 can catch a moving recipe at y=803 before the list settles.
+    scroll_attempts = 3
+    scroll_threshold = 800
+    recipe_bottom = 816
+    confirm_recipe = True
+
+    def retry_target(self, frame, x, offer, parchment):
+        """Only an unpinned, still-free copy of the original parchment is eligible."""
+        if offer.price != 0 or offer.recipe_owned or offer.pinned is not False or not offer.enabled:
+            return None
+        point = free_recipe(frame, x, self.reader)
+        if point is None or point[1] >= self.recipe_bottom:
+            return None
+        cx, cy = point
+        patch = frame[cy-18:cy+18, cx-25:cx+25]
+        if float((recipe_signature(patch) * recipe_signature(parchment)).sum()) >= .87:
+            return point
+        return None
+
     def read_when_ready(self, label, slots, read, *, retry_delay=None):
         # Bound retries of a delayed HUD, especially when a lock did not take.
         deadline = monotonic() + 3
@@ -81,7 +114,7 @@ class SmartBuyer(Live):
         if expected-actual and (optional is None or expected-actual != {optional}):
             raise FrameNotReady(f"Жду ячейки {sorted(expected-actual)}")
         if retained or remaining:
-            changed = changed_slots(previous, a, confirmed_locks=confirmed_locks) & (retained | remaining)
+            changed = changed_slots(previous, a, confirmed_locks=confirmed_locks, slots=retained | remaining)
             if changed:
                 # A tooltip or a fading HUD overlay may cover a retained icon
                 # on the first frame. Only retry the observation, never a click.
@@ -134,35 +167,58 @@ class SmartBuyer(Live):
         if item.price > 0:
             self.check_main_icon(a, x, item)
             self.click((x, 210))
-        parchment = before.recipe_icons[i] if before.recipe_icons else None
+        clicked = None
         if item.needs_scroll_click:
             def rolled():
                 return self.read_when_ready(item.name, slots, lambda: self.column_changed(a, i, item))
             clicked = self.buy_scroll(x, item, already_rolled=rolled)
-            if clicked is not None:
-                parchment = clicked
 
+        frame, now, actual = self.confirm_delivery(a, before, plan, previous, expected, clicked)
         scroll = None if item.recipe_owned else slots[-1]
+        self.stock.update(assign_slots(frame, self.dx, parts, +missing))
+        if scroll in actual:
+            self.stock[scroll] = Held(scroll=key(item.name))
+        if set(self.stock) != actual:
+            raise Stop("F7 • ячейки расходятся с планом, продажа отменена")
+        self.show_stock()
+        return frame, now
+
+    def confirm_delivery(self, a, before, plan, previous, expected, clicked):
+        """Read until delivery, allowing one verified retry of a free scroll only."""
+        i, slots = plan.column.index, plan.slots
+        x, item = CENTERS[i], before.offers[i]
+        scroll = None if item.recipe_owned else slots[-1]
+        can_retry = clicked is not None
+        parchment = clicked
+        if parchment is None and before.recipe_icons:
+            parchment = before.recipe_icons[i]
         missing_once = False
+        retry_point = None
+        missing_frames = 0
         def delivered():
-            nonlocal missing_once
+            nonlocal missing_once, retry_point, missing_frames, can_retry
+            last_point, retry_point = retry_point, None
             frame, now, actual = self.next_frame(a, expected, previous, optional=scroll,
                                                   confirmed_locks=plan.locks)
             new = now.offers[i]
+            same = key(new.name) == key(item.name)
+            if scroll in actual or (new.name and not same):
+                can_retry = False
             if not new.name or new.price < 0:
                 raise FrameNotReady(f"Жду название и цену столбца {i+1}")
-            same = key(new.name) == key(item.name)
             if not same and np.abs(icon(frame,x,0)-icon(a,x,0)).mean() < 20:
                 raise FrameNotReady(f"Жду обновление иконки столбца {i+1}")
-            spent = before.gold - now.gold
-            if item.price > 0 and spent == 0:
-                raise FrameNotReady("Жду списание золота")
-            if spent < 0 or (spent != item.price and (same or not matches_repricing(before,now,i,spent))):
-                raise Stop(f"F7 • вместо {item.price} списано {spent}. Проверьте покупки")
+            verify_payment(before, now, i, same)
             if same:
                 # An identical offer can return immediately. Without visible turnover,
                 # never use the optional missing-scroll shortcut or a price estimate.
                 if actual != expected:
+                    if can_retry and actual == expected - {scroll}:
+                        missing_frames += 1
+                        if missing_frames >= 3:
+                            retry_point = self.retry_target(frame, x, new, parchment)
+                            if retry_point is not None and retry_point == last_point:
+                                return None
                     raise FrameNotReady(f"Жду свиток в ячейке {scroll}")
                 if scroll is not None:
                     patch = parchment
@@ -176,14 +232,13 @@ class SmartBuyer(Live):
                 raise FrameNotReady("Проверяю, появился ли новый свиток")
             return frame, now, actual
 
-        frame, now, actual = self.read_when_ready(item.name, slots, delivered)
-        self.stock.update(assign_slots(frame, self.dx, parts, +missing))
-        if scroll in actual:
-            self.stock[scroll] = Held(scroll=key(item.name))
-        if set(self.stock) != actual:
-            raise Stop("F7 • ячейки расходятся с планом, продажа отменена")
-        self.show_stock()
-        return frame, now
+        result = self.read_when_ready(item.name, slots, delivered)
+        if result is None:
+            can_retry = False
+            self.report("log", f"F7 • {item.name} • ячейка {scroll} пуста, повторный клик по свитку за 0 {retry_point}")
+            self.click(retry_point)
+            result = self.read_when_ready(item.name, slots, delivered)
+        return result
 
     def reusable_locked_part(self, slot, frame, now, columns):
         held = self.stock[slot]
@@ -212,9 +267,12 @@ class SmartBuyer(Live):
             return None
         # One inventory crop before the entire queue. Never click an inferred
         # empty cell, nor re-read the screen between sales.
-        locked = self.inventory_frame(a)
-        if new_slots(a, locked, self.baseline_slots | set(self.stock), confirmed_locks=confirmed):
-            raise Stop("F7 • перед продажей изменился инвентарь")
+        def before_sale():
+            locked = self.inventory_frame(a)
+            if new_slots(a, locked, self.baseline_slots | set(self.stock), confirmed_locks=confirmed):
+                raise Stop("F7 • перед продажей изменился инвентарь")
+            return locked
+        locked = self.read_when_ready("Проверка перед продажей F7", self.stock, before_sale)
         self.report("log", f"F7 • оставляю {sorted(keep)}, продаю {order}")
         self.sell_in_order(order, retained=keep)
         pending_sale = None
@@ -251,9 +309,12 @@ class SmartBuyer(Live):
     def run_smart(self, allowed, pause):
         self.stock = {}
         self.row_cache = {}
-        a, reading = self.read_when_ready("Лавка F7", (), self.frame)
-        self.dx = inventory_offset(a)
-        self.baseline, self.baseline_slots = a, personal_slots(a)
+        def initial_state():
+            frame, reading = self.frame()
+            dx = inventory_offset(frame)
+            return frame, reading, dx, personal_slots(frame, dx)
+        a, reading, self.dx, self.baseline_slots = self.read_when_ready("Лавка F7", (), initial_state)
+        self.baseline = a
         self.start_gold = reading.gold
         self.report("inventory", self.baseline_slots)
         pending = set()

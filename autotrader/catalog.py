@@ -1,5 +1,6 @@
 """Справочник прямых компонентов. Цены и порядок строк лавки не определяет."""
 import json
+from functools import lru_cache
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -12,14 +13,17 @@ def key(name):
     return " ".join(name.replace("’", "'").casefold().split())
 
 
+_BASE_INDEX = {key(title): entry for title, entry in BASE.items()}
+# Event variants (Khanda and Trident) take precedence only in the custom shop.
+_SHOP_INDEX = {**_BASE_INDEX, **{key(title): entry for title, entry in SPECIAL.items()}}
+
+
 def recipes(name, midway=True):
-    for group in ([SPECIAL, BASE] if midway else [BASE]):
-        for title, entry in group.items():
-            if key(title) == key(name):
-                return [] if entry.get("inferred") else entry["recipes"]
-    return []
+    entry = (_SHOP_INDEX if midway else _BASE_INDEX).get(key(name))
+    return entry["recipes"] if entry and not entry.get("inferred") else []
 
 
+@lru_cache(maxsize=512)
 def suggestion(name):
     """При разных размерах сборок не угадывать число занятых ячеек."""
     variants = recipes(name)

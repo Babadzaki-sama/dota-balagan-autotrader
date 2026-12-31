@@ -11,6 +11,7 @@ from tkinter import ttk
 from autotrader import __version__
 from autotrader.catalog import key
 from autotrader.play import Live, NoOffer, Stop, candidate
+from autotrader.screen import capture_session
 from autotrader.smart import SmartBuyer
 from autotrader.vision import Reader, Reading, ROOT
 from autotrader.shop import Offer
@@ -361,6 +362,7 @@ class App:
         threading.Thread(target=self.run,args=args,kwargs={"grouped":self.grouped.get() and delay is not None, "smart":smart},
                          daemon=True).start()
 
+    @capture_session()
     def run(self,once,allowed,delay,pause,countdown,verify_lock=None,*,grouped=False,smart=False):
         def report(kind,value):
             self.bus.put((kind,value))
