@@ -8,7 +8,7 @@ from PIL import Image
 
 from autotrader import menu, vision
 from autotrader.component_price import current_price
-from autotrader.play import Live
+from autotrader.play import Live, free_recipe
 
 
 def frame(tag):
@@ -21,6 +21,29 @@ def frame(tag):
 
 
 class PriceTests(TestCase):
+    def test_scroll_window_keeps_both_edges_and_rejects_bad_offsets(self):
+        # A full-height mock digit means only one exact window can pass,
+        # including the very last window of the search.
+        reader = Mock()
+        reader.number.side_effect = lambda row: 0 if row.all(axis=0).sum() == 31 else None
+        for top in (0, 148, 492):
+            for dx in (7, 8, 18, 19):
+                with self.subTest(top=top, dx=dx):
+                    crop = np.zeros((520, 114, 3), dtype=np.uint8)
+                    x, y = 48 + dx, top + 4
+                    crop[y-4:y+21, x-52:x-9] = (143, 96, 42)
+                    crop[y:y+16, x:x+9] = (220, 175, 10)
+                    crop[y:y+16, x+15:x+37] = (220, 175, 10)
+                    expected = (354 + dx - 35, 330 + top + 8) if 8 <= dx <= 18 else None
+                    self.assertEqual(free_recipe(crop, 354, reader, origin=(306,326)), expected)
+
+    def test_blank_and_truncated_scroll_strips_skip_ocr(self):
+        reader = Mock()
+        for height, width in ((520,114), (21,114), (520,51)):
+            crop = np.zeros((height, width, 3), dtype=np.uint8)
+            self.assertIsNone(free_recipe(crop, 354, reader, origin=(306,326)))
+        reader.number.assert_not_called()
+
     def test_price_changed_blank_restored_and_balance_mode(self):
         a = frame("160400")
         reader = vision.Reader()

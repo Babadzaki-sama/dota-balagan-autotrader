@@ -1,6 +1,7 @@
 """Foreground-only mouse controller. F5 repeats, F6 sweeps, F7 accumulates, F8 stops."""
 from dataclasses import replace
 from pathlib import Path
+from time import perf_counter
 
 import numpy as np
 from PIL import Image
@@ -145,7 +146,14 @@ def free_recipe(a, cx, reader, *, origin=(0,0)):
     start = 330-top
     strip = a[start:start+510, cx+3:cx+66]
     m = gold_mask(strip)
-    for y in range(0, len(strip)-17, 2):
+    if len(m) < 18 or m.shape[1] < 6:
+        return None
+    # The zero must start at cx+8..cx+18 (columns 5..15 of the strip).
+    # Check that prefix for all 16px windows at once, keeping the same
+    # two-pixel step and bottom margin. A blank prefix has argmax zero.
+    windows = np.lib.stride_tricks.sliding_window_view(m[:, :16], 16, axis=0)[:-2:2]
+    first = windows.any(axis=2).argmax(axis=1)
+    for y in (2 * np.flatnonzero(first >= 5)).tolist():
         row = m[y:y+16]
         spans = runs(row)
         if len(spans) != 2 or reader.number(row) != 0:
@@ -272,13 +280,16 @@ def changed_slots(before, after, *, confirmed_locks=(), after_dx=None, slots=Non
     return changed
 
 
-def new_slots(initial, current, protected, *, confirmed_locks=()):
+def new_slots(initial, current, protected, *, confirmed_locks=(), known_scrolls=()):
     """Only a transition from an empty to a filled cell can authorize a sale."""
     dx = inventory_offset(current)
     occupied = occupied_slots(current, dx)
     changed = changed_slots(initial,current,confirmed_locks=confirmed_locks,after_dx=dx)
     if not protected <= occupied:
         raise Stop(f"Освободились защищённые ячейки {sorted(protected-occupied)}. Продажа отменена")
+    # A paid F7 recipe can first become visible after its total reaches zero.
+    # Its slot must still be occupied before a sale. Never exempt personal items.
+    changed.difference_update(protected.intersection(known_scrolls))
     if changed & protected:
         raise UnstableInventory(f"Изменились личные ячейки {sorted(changed & protected)}. Продажа отменена")
     added = occupied - protected
@@ -326,8 +337,13 @@ class Live:
         return pos
 
     def wait(self, seconds):
-        if self.cancelled.wait(seconds):
-            raise Stop("Остановлено игроком")
+        # A Windows timeout can expire just before the requested interval.
+        # Keep the click delay a minimum, including when using a 1 ms tick.
+        deadline = perf_counter() + seconds
+        while seconds > 0:
+            if self.cancelled.wait(seconds):
+                raise Stop("Остановлено игроком")
+            seconds = deadline - perf_counter()
         self.guard()
 
     def move_to(self,point):
@@ -544,11 +560,14 @@ class Live:
             raise Stop("Некорректная очередь продажи или пересечение с личными вещами")
         pending = set(order) | set(retained)
         self.report("purchased",frozenset(pending))
+        started = perf_counter()
         for slot in order:
             self.report("log", f"Продажа из ячейки {slot}")
             self.menu(slot,"sell")
             pending.remove(slot)
             self.report("purchased",frozenset(pending))
+        elapsed = (perf_counter() - started) * 1000
+        self.report("log", f"Очередь продажи • ячеек {len(order)} • {elapsed:.0f} мс • задержка {self.delay*1000:.0f} мс")
 
     def inventory_frame(self, initial):
         # Only the bottom HUD. Keep full-frame coordinates for the shared detectors.

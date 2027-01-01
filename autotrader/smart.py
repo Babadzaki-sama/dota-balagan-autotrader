@@ -1,17 +1,38 @@
 """F7. Carry locked components across rolls, only selling tracked purchases."""
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from time import monotonic
 
 import numpy as np
 
-from .catalog import EVENT, key
+from .catalog import key
 from .inventory import sale_order
 from .play import (Live, Stop, FrameNotReady, changed_slots, free_recipe, inventory_offset,
-                   matches_repricing, new_slots, personal_slots, personal_recipes)
+                   matches_repricing, new_slots, personal_slots)
 from .smart_plan import Held, assign_slots, keep_slots, plans, read_column, received_scroll
 from .vision import CENTERS, icon, recipe_signature
 
-RELICS = frozenset(key(name) for group in ("antiques", "intermediates") for name in EVENT[group])
+
+MARK_AFTER_SALES = 3
+
+
+@dataclass
+class Repeat:
+    """One column's consecutive purchases of the same offer."""
+    name: str
+    count: int = 0
+    slots: frozenset[int] = frozenset()
+    sold: bool = False
+
+    @property
+    def waiting(self):
+        return bool(self.slots) or self.sold
+
+    def after_sale(self, stock):
+        # Only slots from this purchase count. Several parts in one queue
+        # and later sales of the remaining parts still mean one attempt.
+        if not self.slots.issubset(stock):
+            self.slots = frozenset()
+            self.sold = True
 
 
 def verify_payment(before, now, index, same):
@@ -24,8 +45,13 @@ def verify_payment(before, now, index, same):
         raise FrameNotReady("Жду списание золота")
     if same and 0 < spent < price and now.offers[index].price == price - spent:
         raise FrameNotReady(f"Жду завершения покупки • списано {spent} из {price}")
-    if spent < 0 or same or not matches_repricing(before, now, index, spent):
-        raise Stop(f"F7 • вместо {price} списано {spent}. Проверьте покупки")
+    if not same and spent >= 0 and matches_repricing(before, now, index, spent):
+        return
+    # The new card can appear before the final recipe debit. Only retry
+    # observation within the delivery deadline, never the bulk purchase.
+    if not same and 0 < spent < price:
+        raise FrameNotReady(f"Жду завершения списания после смены столбца • списано {spent} из {price}")
+    raise Stop(f"F7 • вместо {price} списано {spent}. Проверьте покупки")
 
 
 class SmartBuyer(Live):
@@ -91,19 +117,21 @@ class SmartBuyer(Live):
     def show_stock(self):
         self.report("purchased", frozenset(self.stock))
 
-    def active_columns(self, reading, allowed, deferred):
+    def scroll_slots(self):
+        return {i for i, part in self.stock.items() if part.scroll}
+
+    def inventory_delta(self, initial, protected, *, confirmed_locks=()):
+        return new_slots(initial, self.inventory_frame(initial), protected,
+                         confirmed_locks=confirmed_locks, known_scrolls=self.scroll_slots())
+
+    def known_recipes(self, reading):
+        """Session purchases already have a name and a slot, even if the shop moves them."""
         receipts = {part.scroll for part in self.stock.values() if part.scroll}
-        active = []
-        for i, offer in enumerate(reading.offers):
-            name = key(offer.name)
-            if name and offer.price >= 0 and (deferred.get(i) != name or offer.price > 0):
-                deferred.pop(i, None)
-            # The game may move a completed offer to a different column. Only
-            # suppress a free recipe there if this session already bought it.
-            complete = (offer.price == 0 and name in receipts
-                        and offer.owned_count == offer.parts and offer.parts > 0)
-            active.append(allowed[i] and i not in deferred and not complete)
-        return active
+        if not receipts:
+            return reading
+        return replace(reading, offers=tuple(
+            replace(o, recipe_owned=True) if key(o.name) in receipts else o
+            for o in reading.offers))
 
     def next_frame(self, previous, expected, retained, *, optional=None, selling=(), confirmed_locks=()):
         a, now = self.frame()
@@ -113,8 +141,9 @@ class SmartBuyer(Live):
         remaining = actual.intersection(selling)
         if expected-actual and (optional is None or expected-actual != {optional}):
             raise FrameNotReady(f"Жду ячейки {sorted(expected-actual)}")
-        if retained or remaining:
-            changed = changed_slots(previous, a, confirmed_locks=confirmed_locks, slots=retained | remaining)
+        compare = (retained - self.scroll_slots()) | remaining
+        if compare:
+            changed = changed_slots(previous, a, confirmed_locks=confirmed_locks, slots=compare)
             if changed:
                 # A tooltip or a fading HUD overlay may cover a retained icon
                 # on the first frame. Only retry the observation, never a click.
@@ -178,6 +207,9 @@ class SmartBuyer(Live):
         self.stock.update(assign_slots(frame, self.dx, parts, +missing))
         if scroll in actual:
             self.stock[scroll] = Held(scroll=key(item.name))
+            current = now.offers[i]
+            if current.price == 0 and key(current.name) == key(item.name):
+                self.report("log", f"F7 • {item.name} • цена 0, свиток по плану в ячейке {scroll}")
         if set(self.stock) != actual:
             raise Stop("F7 • ячейки расходятся с планом, продажа отменена")
         self.show_stock()
@@ -210,8 +242,14 @@ class SmartBuyer(Live):
                 raise FrameNotReady(f"Жду обновление иконки столбца {i+1}")
             verify_payment(before, now, i, same)
             if same:
-                # An identical offer can return immediately. Without visible turnover,
-                # never use the optional missing-scroll shortcut or a price estimate.
+                # The paid recipe arrives with the order. Its reserved slot can
+                # still look empty on this frame. A separate free scroll can show
+                # zero even BEFORE its click, so it still needs a filled slot.
+                if new.price == 0:
+                    if actual == expected:
+                        return frame, now, actual
+                    if item.has_recipe and item.price > 0 and scroll is not None and actual == expected - {scroll}:
+                        return frame, now, expected
                 if actual != expected:
                     if can_retry and actual == expected - {scroll}:
                         missing_frames += 1
@@ -269,7 +307,8 @@ class SmartBuyer(Live):
         # empty cell, nor re-read the screen between sales.
         def before_sale():
             locked = self.inventory_frame(a)
-            if new_slots(a, locked, self.baseline_slots | set(self.stock), confirmed_locks=confirmed):
+            if new_slots(a, locked, self.baseline_slots | set(self.stock),
+                         confirmed_locks=confirmed, known_scrolls=self.scroll_slots()):
                 raise Stop("F7 • перед продажей изменился инвентарь")
             return locked
         locked = self.read_when_ready("Проверка перед продажей F7", self.stock, before_sale)
@@ -306,6 +345,24 @@ class SmartBuyer(Live):
         self.show_stock()
         return state
 
+    def check_repeats(self, reading, repeats, marked):
+        for i, repeat in list(repeats.items()):
+            offer = reading.offers[i]
+            if not offer.name or offer.price < 0:
+                continue  # The shop may still be refreshing after a sale.
+            if key(offer.name) != repeat.name or repeat.name in marked:
+                del repeats[i]
+            elif repeat.sold:
+                repeat.sold = False
+                repeat.count += 1
+                self.report("log", f"F7 • столбец {i+1} • {offer.name} остался после продажи "
+                                   f"• {repeat.count}/{MARK_AFTER_SALES}")
+                if repeat.count >= MARK_AFTER_SALES:
+                    del repeats[i]
+                    marked.add(repeat.name)
+                    self.report("marked", repeat.name)
+                    self.report("log", f"F7 • {offer.name} • меченый предмет, пропускаю до перезапуска F7")
+
     def run_smart(self, allowed, pause):
         self.stock = {}
         self.row_cache = {}
@@ -320,19 +377,16 @@ class SmartBuyer(Live):
         pending = set()
         follow = None
         bonus = set()
-        deferred = {}
+        repeats = {}
         marked = set()
         while not self.cancelled.is_set():
             # Reuse the last delivery or sale frame. All priority and conflict
             # checks below are pure operations on this frame and our ledger.
-            scrolls = {i for i, v in self.stock.items() if v.scroll}
-            reading = personal_recipes(a, reading, scrolls)
-            # Do not click the dimmed zero-price recipe a second time, or keep
-            # parts solely for a purchase that is already complete.
-            # A refund can restore the price and a relic can change columns.
-            # The virtual pin follows the item for this F7 session only.
-            enabled = [ok and key(o.name) not in marked for ok,o in zip(allowed,reading.offers)]
-            active = self.active_columns(reading, enabled, deferred)
+            self.check_repeats(reading, repeats, marked)
+            reading = self.known_recipes(reading)
+            active = [ok and key(o.name) not in marked and not (o.price == 0 and o.recipe_owned)
+                      and not (i in repeats and repeats[i].waiting)
+                      for i, (ok, o) in enumerate(zip(allowed, reading.offers))]
             columns = self.columns(a, reading, active)
             available = {c.index for c in columns}
             pending.intersection_update(available)
@@ -341,7 +395,7 @@ class SmartBuyer(Live):
                 bonus.clear()
             choices = plans(reading, columns, self.baseline_slots, self.stock, pending, follow)
             if not choices:
-                # A previously deferred column can be mid-refresh. Don't decide
+                # A column can still be mid-refresh. Don't decide
                 # what to sell until its new contents are known.
                 def incomplete(state):
                     return any(ok and key(o.name) not in marked and
@@ -363,6 +417,8 @@ class SmartBuyer(Live):
                     self.report("log", "F7 • нет доступного безопасного выкупа")
                     return
                 a, reading = state
+                for repeat in repeats.values():
+                    repeat.after_sale(self.stock)
                 follow = None
                 continue
             plan = choices[0]
@@ -371,13 +427,9 @@ class SmartBuyer(Live):
             a, reading = self.buy(a, reading, plan)
             current = reading.offers[i]
             same = key(current.name) == key(bought.name)
-            if same and key(bought.name) in RELICS:
-                marked.add(key(bought.name))
-                self.report("marked", key(bought.name))
-                self.report("log", f"F7 • {bought.name} остался после выкупа. Меченый предмет, пропускаю до перезапуска F7")
-            elif same and current.price == 0:
-                deferred[i] = key(bought.name)
-                self.report("log", f"F7 • {bought.name} выкуплен. Пропускаю столбец {i+1} до смены товара или цены")
+            if same:
+                repeat = repeats.setdefault(i, Repeat(key(bought.name)))
+                repeat.slots = frozenset(plan.slots).intersection(self.stock)
             if i not in pending:
                 bonus.add(i)
             pending.discard(i)

@@ -16,7 +16,7 @@ from .vision import CENTERS, recipe_signature
 # Count each parent once, even if a recipe repeats a part or has alternatives.
 USES = defaultdict(set)
 VARIANTS = defaultdict(list)
-RULES = defaultdict(list)
+REQUIREMENTS = defaultdict(list)
 for title, entry in {**BASE, **SPECIAL}.items():
     for recipe in entry["recipes"]:
         parent = key(title)
@@ -25,9 +25,9 @@ for title, entry in {**BASE, **SPECIAL}.items():
             continue
         if not entry.get("inferred"):
             VARIANTS[parent].append(parts)
+        REQUIREMENTS[parent].append(Counter(parts))
         for part in set(parts):
             USES[part].add(parent)
-            RULES[part].append((parent, recipe["has_recipe"], Counter(parts)))
 
 
 @dataclass(frozen=True)
@@ -139,10 +139,12 @@ def received_scroll(a, slot, dx, patch):
 
 
 def assign_slots(a, dx, slots, missing):
-    """Only resolve strong matches. A singleton follows from the verified slot delta."""
+    """Only compare icons when more than one part name is possible."""
     remaining = Counter(missing)
     if remaining.total() != len(slots):
         raise ValueError("Число новых частей расходится со сборкой")
+    if len(remaining) == 1:
+        return dict.fromkeys(slots, Held(frozenset(remaining)))
     result = {}
     for slot in slots:
         name = identify(slot_tile(a, slot, dx), set(missing), .82)
@@ -156,11 +158,13 @@ def assign_slots(a, dx, slots, missing):
 
 
 def conflict(free, incoming, scrolls):
-    """Any automatic assembly has a first recipe. Check it before adding its last part."""
+    """Only a matching Balagan scroll can combine parts, including free recipes."""
+    if not scrolls:
+        return None
     total = free + incoming
-    for part in sorted(total):
-        for parent, needs_scroll, required in RULES.get(part, ()):
-            if (not needs_scroll or parent in scrolls) and required <= total:
+    for parent in sorted(scrolls):
+        for required in REQUIREMENTS.get(parent, ()):
+            if required <= total:
                 return parent, required
     return None
 
@@ -203,6 +207,7 @@ def lock_plan(stock, column, seeds, scrolls, demand, target):
 def plans(reading, columns, protected, stock, pending, follow):
     demand = Counter(n for col in columns for n in set(col.parts))
     scrolls = {v.scroll for v in stock.values() if v.scroll}
+    scrolls.update(key(o.name) for o in reading.offers if o.name and o.recipe_owned)
     options = []
     for col in columns:
         offer = reading.offers[col.index]
@@ -226,13 +231,12 @@ def plans(reading, columns, protected, stock, pending, follow):
         visible = sorted((r for r in col.rows if not r.owned),
                          key=lambda r: (demand[r.name], len(USES[r.name])), reverse=True)
         target = key(offer.name)
-        active = scrolls | {target} if offer.recipe_owned else scrolls
-        # Usually one seed is enough. Kaya + Sange + Yasha needs two, as
-        # every remaining pair could combine. These are in-memory subsets.
+        # has_recipe only determines how the scroll is bought. Even a free
+        # scroll must be present before an intermediate pair could combine.
         for count in range(0 if col.owned else 1, len(visible)+1):
             found = False
             for seeds in combinations(visible, count):
-                locks = lock_plan(stock, col, seeds, active, demand, target)
+                locks = lock_plan(stock, col, seeds, scrolls, demand, target)
                 if locks is None:
                     continue
                 shared = max(demand[n] for n in col.parts)

@@ -4,6 +4,7 @@ import queue
 import threading
 import time
 import logging
+from contextlib import contextmanager
 from logging.handlers import RotatingFileHandler
 import tkinter as tk
 from tkinter import ttk
@@ -22,6 +23,33 @@ OCCUPIED, PURCHASED = "#762e3a", "#12583f"
 PINNED = "#ccb3ff"
 DELAY_COLORS = {"75":"#f3c5c5", "100":"#f6e5ac"}
 LOCK_CHECK_FILE = ROOT / ".local" / "verify-lock.txt"
+
+
+@contextmanager
+def precise_timer():
+    """Request a smaller Windows timer tick only for the lifetime of this worker."""
+    import ctypes
+    logger = logging.getLogger("autotrader")
+    try:
+        mm = ctypes.WinDLL("winmm", winmode=0x800)  # LOAD_LIBRARY_SEARCH_SYSTEM32
+        end = mm.timeEndPeriod
+        active = mm.timeBeginPeriod(1) == 0
+    except (AttributeError, OSError):
+        active = False
+    if not active:
+        logger.warning("Точный таймер недоступен. Использую обычный таймер Windows")
+        yield
+        return
+    try:
+        logger.info("Точный таймер Windows включён на время работы • 1 мс")
+        yield
+    finally:
+        try:
+            released = end(1) == 0
+        except OSError:
+            released = False
+        if not released:
+            logger.warning("Windows не подтвердила отключение точного таймера")
 
 
 class SessionLog(RotatingFileHandler):
@@ -60,6 +88,7 @@ class App:
         self.counter = tk.StringVar(value="Циклов: 0")
         self.rounds = 0
         self.maximum = tk.BooleanVar(value=False)
+        self.precise = tk.BooleanVar(value=False)
         self.speed_status = tk.StringVar()
         self.grouped = tk.BooleanVar(value=False)
         self.verify_lock = threading.Event()
@@ -86,6 +115,7 @@ class App:
             handler=SessionLog(path,maxBytes=500000,backupCount=2,encoding="utf-8")
             handler.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
             self.logger.addHandler(handler)
+        self.logger.info("Autotrader %s • запуск", __version__)
         self.widgets = []
         self.cards, self.cells = [], []
         self.draw()
@@ -173,6 +203,13 @@ class App:
         speed.pack(anchor="w")
         self.label(speed_box,"(нестабильная работа)",8,MUTED).pack(anchor="w",padx=(4,0))
         self.widgets.append(speed)
+        timer = tk.Checkbutton(advanced,text="Точный таймер Windows (1 мс)",variable=self.precise,
+                               bg=BG,fg=TEXT,activebackground=BG,activeforeground=GREEN,selectcolor=PANEL,
+                               font=("Segoe UI",10))
+        timer.pack(anchor="w")
+        self.label(advanced,"Сокращает лишнее ожидание. Если меню не успевает открыться, увеличьте задержку.",
+                   10,MUTED).pack(anchor="w",padx=4,pady=(0,16))
+        self.widgets.append(timer)
         for title,var,values in (("После клика, мс",self.delay,(75,100,110,125,150,200,250,350,500,750,1000)),
                                  ("Пауза, мс",self.pause,(0,100,333,500,1000,1500,2000,3000,5000))):
             self.label(settings,title,10,MUTED).pack(side="left",padx=6)
@@ -359,7 +396,8 @@ class App:
             self.mode.set("F7 • Умная скупка")
         delay,pause=(None,0) if self.maximum.get() else (int(self.delay.get())/1000,int(self.pause.get())/1000)
         args=(once,[v.get() for v in self.allowed],delay,pause,bool(self.root.focus_displayof()),self.verify_lock)
-        threading.Thread(target=self.run,args=args,kwargs={"grouped":self.grouped.get() and delay is not None, "smart":smart},
+        worker = precise_timer()(self.run) if self.precise.get() else self.run
+        threading.Thread(target=worker,args=args,kwargs={"grouped":self.grouped.get() and delay is not None, "smart":smart},
                          daemon=True).start()
 
     @capture_session()

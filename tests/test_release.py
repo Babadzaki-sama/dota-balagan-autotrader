@@ -9,7 +9,7 @@ from queue import Queue
 import unittest
 from unittest.mock import Mock, call, patch
 
-from autotrader.app import App, SessionLog, DELAY_COLORS, OCCUPIED, PANEL, PURCHASED
+from autotrader.app import App, SessionLog, DELAY_COLORS, OCCUPIED, PANEL, PURCHASED, precise_timer
 from autotrader.play import BUTTON_HOLD, NEUTRAL, FrameNotReady, Live, NoOffer, Stop
 from autotrader.inventory import slot_point
 from autotrader.shop import Offer
@@ -31,6 +31,61 @@ class LoggingTests(unittest.TestCase):
                 self.assertIn("продажа\nпричина остановки",log.read_text("utf8"))
             finally:
                 handler.close()
+
+
+class TimerTests(unittest.TestCase):
+    def test_only_finished_sale_queue_reports_elapsed_time(self):
+        report = Mock()
+        live = Live(None, threading.Event(), report, .11)
+        with (patch.object(live, "menu") as menu,
+              patch("autotrader.play.perf_counter", side_effect=[3, 4.125, 5])):
+            live.sell_in_order([1, 2, 7])
+            report.assert_called_with("log", "Очередь продажи • ячеек 3 • 1125 мс • задержка 110 мс")
+            report.reset_mock()
+            menu.side_effect = Stop("F8")
+            with self.assertRaises(Stop):
+                live.sell_in_order([1, 2, 7])
+            self.assertFalse(any("Очередь продажи" in msg for kind, msg in
+                                 (c.args for c in report.call_args_list) if kind == "log"))
+
+    def test_timer_pairs_requests_even_on_stop(self):
+        mm = Mock()
+        mm.timeBeginPeriod.return_value = mm.timeEndPeriod.return_value = 0
+        with patch("ctypes.WinDLL", create=True, return_value=mm):
+            with precise_timer():
+                mm.timeEndPeriod.assert_not_called()
+            with self.assertRaisesRegex(Stop, "F8"), precise_timer():
+                raise Stop("F8")
+        self.assertEqual(mm.method_calls, [call.timeBeginPeriod(1), call.timeEndPeriod(1)] * 2)
+
+    def test_timer_unavailable_keeps_worker_and_does_not_release(self):
+        mm = Mock()
+        mm.timeBeginPeriod.return_value = 97
+        worker = Mock()
+        with (patch("ctypes.WinDLL", create=True, side_effect=[OSError(), mm]),
+              self.assertLogs("autotrader", level="WARNING") as log):
+            for _ in range(2):
+                with precise_timer():
+                    worker()
+        self.assertEqual(worker.call_count, 2)
+        self.assertEqual(len(log.output), 2)
+        mm.timeEndPeriod.assert_not_called()
+
+    def test_early_timeout_keeps_minimum_and_remains_interruptible(self):
+        stop = Mock()
+        live = Live(None, stop, None, .1)
+        for cancelled in (False, True):
+            stop.wait.side_effect = [False, cancelled]
+            with (patch("autotrader.play.perf_counter", side_effect=[0, .0495, .0505]),
+                  patch.object(live, "guard") as guard):
+                if cancelled:
+                    with self.assertRaisesRegex(Stop, "Остановлено"):
+                        live.wait(.05)
+                    guard.assert_not_called()
+                else:
+                    live.wait(.05)
+                    guard.assert_called_once()
+                self.assertAlmostEqual(stop.wait.call_args.args[0], .0005)
 
 
 class HotkeyTests(unittest.TestCase):
@@ -278,7 +333,7 @@ class ReleaseWindowTests(unittest.TestCase):
         with (patch("autotrader.app.Reader"), patch("autotrader.app.logging.getLogger"),
               patch.object(App, "log"), patch.object(root, "after")):
             app = App(root)
-        self.assertEqual(root.title(), "Бурмалган безумия • Autotrader | Release v 1.3.0")
+        self.assertEqual(root.title(), "Бурмалган безумия • Autotrader | Release v 1.3.1")
         self.assertEqual([app.tabs.tab(i,"text") for i in range(2)],["Лавка","Дополнительные настройки"])
         advanced = root.nametowidget(app.tabs.tabs()[1])
         self.assertIs(app.lock_button.master,advanced)
@@ -289,6 +344,9 @@ class ReleaseWindowTests(unittest.TestCase):
                          ["F5","F6","F7","F8"])
         self.assertTrue(app.arm.get())
         self.assertFalse(app.maximum.get())
+        self.assertFalse(app.precise.get())
+        timer = next(w for w in app.widgets if w["text"].startswith("Точный таймер"))
+        self.assertIs(timer.master, advanced)
         self.assertFalse(app.grouped.get())
         app.group_button.invoke()
         self.assertTrue(app.grouped.get())
@@ -322,6 +380,8 @@ class ReleaseWindowTests(unittest.TestCase):
         self.assertTrue(app.stop.is_set())
         with patch("autotrader.app.threading.Thread") as worker:
             app.start(False)
+            self.assertEqual(worker.call_args.kwargs["target"], app.run)
+            self.assertEqual(str(timer["state"]), "disabled")
             self.assertEqual(worker.call_args.kwargs["args"][2:4],(.15,.5))
             self.assertTrue(worker.call_args.kwargs["kwargs"]["grouped"])
             for delay,pause in ((75,100),(100,333),(110,333),(125,500)):
@@ -337,9 +397,19 @@ class ReleaseWindowTests(unittest.TestCase):
                 app.start(False)
                 self.assertEqual(worker.call_args.kwargs["args"][2:4],(delay/1000,pause/1000))
             app.set_busy(False)
+            timer.invoke()
+            self.assertTrue(app.precise.get())
             app.maximum.set(True)
             app.timing_changed()
             app.start(True)
+            # Stop before the worker starts. Even this exit must restore the timer.
+            app.stop.set()
+            mm = Mock()
+            mm.timeBeginPeriod.return_value = mm.timeEndPeriod.return_value = 0
+            params = worker.call_args.kwargs
+            with patch("ctypes.WinDLL", create=True, return_value=mm):
+                params["target"](*params["args"], **params["kwargs"])
+            self.assertEqual(mm.method_calls, [call.timeBeginPeriod(1), call.timeEndPeriod(1)])
             self.assertEqual(worker.call_args.kwargs["args"][2:4],(None,0))
             self.assertFalse(worker.call_args.kwargs["kwargs"]["grouped"])
         app.set_busy(False)

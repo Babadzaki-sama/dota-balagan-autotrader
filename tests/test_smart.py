@@ -13,7 +13,7 @@ from autotrader.catalog import key, recipes
 from autotrader.inventory import STASH, purchase_slots
 from autotrader.play import Live, Stop, candidate, changed_slots
 from autotrader.shop import Offer, SHARD
-from autotrader.smart import SmartBuyer
+from autotrader.smart import Repeat, SmartBuyer
 from autotrader.smart_plan import (Column, Held, Row, VARIANTS, conflict, keep_slots,
                                     plans, read_column, assign_slots)
 from autotrader.vision import CENTERS, ROOT, Reader, Reading, pixels, sample
@@ -59,8 +59,22 @@ class Graph(TestCase):
         self.assertEqual(options(items,stock,pending={0})[0].column.index,0)
         self.assertEqual(keep_slots(stock,[c for c,o in items]), {2})
 
-    def test_cross_column_assembly_prevented_before_one_or_bulk_click(self):
+    def test_mask_of_madness_requires_its_own_free_scroll(self):
+        mask, staff = Counter(['morbid mask']), Counter(['quarterstaff'])
+        self.assertIsNone(conflict(mask,staff,set()))
+        self.assertIsNone(conflict(mask,staff,{'keen optic'}))
+        self.assertEqual(conflict(mask,staff,{'mask of madness'})[0],'mask of madness')
+        stock = {4:part('Morbid Mask'),5:part('Quarterstaff')}
+        plan = options([entry(0,'Keen Optic')], stock)[0]
+        self.assertFalse(plan.locks)
+        self.assertEqual([s.name for s in plan.seeds],["sage's mask"])
+
+    def test_cross_column_lock_only_with_matching_recipe(self):
         stock = {12:part('Ring of Health')}
+        opts = options([entry(0,'Echo Sabre')], stock)
+        self.assertTrue(opts)
+        self.assertTrue(all(not p.locks for p in opts))
+        stock[7] = Held(scroll='perseverance')
         opts = options([entry(0,'Echo Sabre')], stock)
         self.assertTrue(opts)
         self.assertTrue(all(p.locks == (12,) for p in opts))
@@ -77,19 +91,26 @@ class Graph(TestCase):
     def test_scroll_and_multiple_copies(self):
         self.assertIsNone(conflict(Counter(), Counter(['mithril hammer']), set()))
         self.assertIsNone(conflict(Counter(['mithril hammer']), Counter(['orb of blight']), set()))
-        self.assertEqual(conflict(Counter(['mithril hammer']), Counter(['mithril hammer','orb of blight']),set())[0],'desolator')
+        hammers = Counter(['mithril hammer','mithril hammer'])
+        orb = Counter(['orb of blight'])
+        self.assertIsNone(conflict(hammers,orb,set()))
+        self.assertIsNone(conflict(Counter(['mithril hammer']),orb,{'desolator'}))
+        self.assertEqual(conflict(hammers,orb,{'desolator'})[0],'desolator')
         self.assertIsNone(conflict(Counter(['claymore']), Counter(['blades of attack']),set()))
         self.assertEqual(conflict(Counter(['claymore']),Counter(['blades of attack']),{'crystalys'})[0],'crystalys')
         self.assertEqual(options([entry(0,'Falcon Blade')], {1:part('Claymore'),7:Held(scroll='crystalys')})[0].locks,(1,))
 
-    def test_trident_needs_scroll_but_intermediate_pairs_do_not(self):
+    def test_trident_does_not_enable_all_intermediate_pairs(self):
         self.assertTrue(recipes('Trident')[0]['has_recipe'])
         p = options([entry(0,'Trident')])[0]
-        self.assertEqual(len(p.seeds),2)
+        self.assertEqual(len(p.seeds),1)
         for pair in combinations(p.column.parts,2):
-            self.assertIsNotNone(conflict(Counter(),Counter(pair),set()))
+            self.assertIsNone(conflict(Counter(),Counter(pair),{'trident'}))
         c,o = entry(0,'Trident')
-        self.assertFalse(options([(replace(c,rows=c.rows[:1]),o)]))
+        self.assertTrue(options([(replace(c,rows=c.rows[:1]),o)]))
+        stock = {7:Held(scroll='kaya and sange'),8:Held(scroll='sange and yasha'),
+                 9:Held(scroll='yasha and kaya')}
+        self.assertEqual(len(options([(c,o)],stock)[0].seeds),2)
 
     def test_every_catalogue_variant_after_locks(self):
         seen = 0
@@ -99,6 +120,8 @@ class Graph(TestCase):
                 p = options([(c,o)])[0]
                 free = c.missing - Counter(r.name for r in p.seeds)
                 self.assertTrue(p.seeds, name)
+                self.assertIsNone(conflict(Counter(),c.missing,set()),name)
+                self.assertIsNotNone(conflict(Counter(),c.missing,{name}),name)
                 self.assertIsNone(conflict(Counter(),free,{name}), name)
                 seen += 1
         self.assertGreaterEqual(seen,159)
@@ -106,9 +129,15 @@ class Graph(TestCase):
     def test_unresolved_slots_cannot_escape_locking(self):
         stock = {1:Held(frozenset(('ring of health','claymore'))),
                  6:Held(frozenset(('ring of health','claymore')))}
-        self.assertEqual(set(options([entry(0,'Echo Sabre')],stock)[0].locks),{1,6})
+        self.assertFalse(options([entry(0,'Echo Sabre')],stock)[0].locks)
+        with_recipe = {**stock,7:Held(scroll='perseverance')}
+        self.assertEqual(set(options([entry(0,'Echo Sabre')],with_recipe)[0].locks),{1,6})
         actual = assign_slots(np.zeros((1080,1920,3),'uint8'),0,(1,6),Counter(('ring of health','claymore')))
         self.assertEqual(stock,actual)
+
+    def test_identical_components_need_no_pixel_data(self):
+        self.assertEqual(assign_slots(None,0,(2,5),Counter({'belt of strength':2})),
+                         {2:part('Belt of Strength'),5:part('Belt of Strength')})
 
     def test_pins_and_affordability(self):
         col,offer = entry(0,"Vanguard")
@@ -194,9 +223,15 @@ class Session(TestCase):
         self.assertNotIn(15,self.live.stock)
         self.assertEqual(self.live.click.call_args_list.count(call((634,528))),1)
 
-    def test_wrong_scroll_does_not_confirm_same_item(self):
-        with self.assertRaisesRegex(Stop,"подтверждение свитка"):
+    def test_zero_total_does_not_compare_a_delivered_free_scroll(self):
+        with patch('autotrader.smart.received_scroll', side_effect=AssertionError('icon lookup')):
             self.pelt(wrong_icon=True)
+        self.assertEqual(self.live.stock[15].scroll, 'pelt of the old wolf')
+        self.live.frame.assert_called_once()
+
+    def test_wrong_scroll_does_not_confirm_same_item_with_positive_price(self):
+        with self.assertRaisesRegex(Stop,"подтверждение свитка"):
+            self.pelt(wrong_icon=True,price=1500)
         self.assertNotIn(15,self.live.stock)
 
     def test_same_offer_requires_exact_payment(self):
@@ -204,10 +239,10 @@ class Session(TestCase):
             self.pelt(spent=1699)
         self.assertNotIn(15,self.live.stock)
 
-    def test_repeated_free_offer_skipped_until_price_changes(self):
+    def test_mark_only_after_three_separate_confirmed_sales(self):
         buyer = self.live
-        c,o = entry(1,'Phase Boots',price=1700)
-        zero = replace(o,price=0,owned=True,owned_count=3)
+        c,o = entry(1,'Necronomicon',price=1700)
+        zero = replace(o,price=0,owned=True,owned_count=2)
         start = Reading((o,)*4,10745,(0,0))
         after = replace(start,offers=(o,zero,o,o),gold=9045)
         buyer.frame.return_value = None,start
@@ -216,21 +251,24 @@ class Session(TestCase):
             masks.append(tuple(allowed))
             return [c] if allowed[1] else []
         buyer.columns = columns
-        buyer.buy = Mock(return_value=(None,after))
-        def release(a,reading,cols,unresolved):
-            self.assertEqual((cols,unresolved),([],[]))
-            return None,start
-        buyer.release = release
         def buy(a,reading,plan):
-            if len(masks) >= 3:
-                buyer.cancelled.set()
+            self.assertNotIn(call('marked',key(o.name)),buyer.report.call_args_list)
+            buyer.stock = {1:part('Staff of Wizardry',True),2:part('Belt of Strength'),
+                           7:Held(scroll=key(o.name))}
+            self.assertEqual(set(plan.slots),set(buyer.stock))
             return None,after
-        buyer.buy.side_effect = buy
+        buyer.buy = Mock(side_effect=buy)
+        buyer.inventory_frame = Mock(return_value=None)
+        buyer.next_frame = Mock(side_effect=[(None,start,set())]*3)
         with (patch('autotrader.smart.inventory_offset',return_value=0),
+              patch('autotrader.smart.new_slots',return_value=set()),
               patch('autotrader.smart.personal_slots',return_value=frozenset())):
             buyer.run_smart([False,True,False,False],0)
-        self.assertEqual([m[1] for m in masks],[True,False,True])
-        self.assertEqual(buyer.buy.call_count,2)
+        self.assertEqual([m[1] for m in masks],[True,False]*3+[False])
+        self.assertEqual(buyer.buy.call_count,3)
+        self.assertEqual(buyer.menu.call_args_list,[call(i,'sell') for i in (1,2,7)]*3)
+        self.assertEqual(buyer.report.call_args_list.count(call('marked',key(o.name))),1)
+        buyer.frame.assert_called_once()
 
     def test_lock_before_buy_and_reuse_after_two_rolls(self):
         buyer = self.live
@@ -270,7 +308,7 @@ class Session(TestCase):
                                                    call(11,"sell"),call(3,"sell"),call(8,"sell")])
         self.assertEqual(buyer.stock,{1:part("Blades of Attack",True)})
         buyer.inventory_frame.assert_called_once_with(None)
-        check.assert_called_once_with(None,locked,{1,2,3,8,11},confirmed_locks={1})
+        check.assert_called_once_with(None,locked,{1,2,3,8,11},confirmed_locks={1},known_scrolls={8})
         buyer.next_frame.assert_called_once_with(locked,{1},{1},selling=[11,3,8])
 
     def test_zero_offer_moves_and_previous_column_refreshes_before_sale(self):
@@ -304,55 +342,89 @@ class Session(TestCase):
             buyer.run_smart([True,True,False,False],0)
         self.assertEqual(buyer.buy.call_count,2)
         buyer.next_frame.assert_called_once()
-        buyer.release.assert_called_once_with(None,settled,[],[pipe.name])
+        credited = replace(settled,offers=(replace(done,recipe_owned=True),pipe,empty,empty))
+        buyer.release.assert_called_once_with(None,credited,[],[pipe.name])
         self.assertEqual(buyer.columns.call_args.args[2],[False,True,False,False])
 
     def test_zero_price_without_purchased_scroll_stays_available(self):
-        _,o = entry(0,'Pelt of the Old Wolf',owned=(0,1,2),price=0)
+        c,o = entry(0,'Pelt of the Old Wolf',owned=(0,1,2),price=0)
         state = Reading((o,)*4,5000,(0,0))
-        self.assertEqual(self.live.active_columns(state,[True]*4,{}),[True]*4)
+        self.assertTrue(plans(self.live.known_recipes(state),[c],{1,2,3},{},{0},None))
 
-    def test_relic_is_pinned_after_first_confirmed_repeat_even_after_refund(self):
-        buyer = self.live
-        c,o = entry(0,'Pelt of the Old Wolf',price=1700)
-        zero = replace(o,price=0,owned=True,owned_count=3)
-        start = Reading((o,)*4,10745,(0,0))
-        after = replace(start,offers=(zero,)*4,gold=9045)
-        buyer.frame.return_value = None,start
-        buyer.columns = Mock(side_effect=lambda a,r,allowed: [c] if allowed[0] else [])
-        buyer.buy = Mock(side_effect=[(None,after)])
-        buyer.release = Mock(side_effect=[(None,start),None])
-        with (patch('autotrader.smart.inventory_offset',return_value=0),
-              patch('autotrader.smart.personal_slots',return_value=frozenset())):
-            buyer.run_smart([True,False,False,False],0)
-        self.assertEqual(buyer.buy.call_count,1)
-        self.assertIn(call('marked',key(o.name)),buyer.report.call_args_list)
-        self.assertFalse(buyer.columns.call_args.args[2][0])
+    def test_known_recipe_follows_name_without_icons_until_sold(self):
+        c,o = entry(0,'Crystalys',owned=(0,))
+        state = Reading((o,entry(1,'Vanguard')[1],o,o),5000,(0,0))
+        self.live.stock[8] = Held(scroll='crystalys')
+        known = self.live.known_recipes(state)
+        self.assertEqual([offer.recipe_owned for offer in known.offers],[True,False,True,True])
+        self.assertEqual(plans(known,[c],{1},self.live.stock,{0},None)[0].slots,(2,))
+        self.live.stock.clear()
+        self.assertFalse(self.live.known_recipes(state).offers[0].recipe_owned)
+
+    def test_only_a_sale_from_this_purchase_counts_once(self):
+        offer = entry(0,"Giant's Ring")[1]
+        reading = Reading((offer,)*4,10745,(0,0))
+        repeat = Repeat(key(offer.name), slots=frozenset({5,8}))
+        repeats, marked = {0:repeat}, set()
+        repeat.after_sale({5,8})  # An unrelated sale.
+        self.live.check_repeats(reading,repeats,marked)
+        self.assertEqual(repeat.count,0)
+        repeat.after_sale({5})  # The scroll sold, one component stayed.
+        self.live.check_repeats(reading,repeats,marked)
+        self.assertEqual(repeat.count,1)
+        repeat.after_sale(set())  # The same purchase's remaining component.
+        self.live.check_repeats(reading,repeats,marked)
+        self.assertEqual(repeat.count,1)
+        self.assertFalse(marked)
+
+    def test_unreadable_frame_waits_and_different_item_breaks_streak(self):
+        offer = entry(0,'Phase Boots')[1]
+        repeat = Repeat(key(offer.name),count=2,slots=frozenset({4}))
+        repeats, marked = {0:repeat}, set()
+        repeat.after_sale(set())
+        unknown = Reading((Offer('',-1,0),offer,offer,offer),10000,(0,0))
+        self.live.check_repeats(unknown,repeats,marked)
+        self.assertEqual(repeat.count,2)
+        changed = replace(unknown,offers=(entry(0,'Sange')[1],offer,offer,offer))
+        self.live.check_repeats(changed,repeats,marked)
+        self.live.check_repeats(replace(unknown,offers=(offer,)*4),repeats,marked)
+        self.assertEqual(repeats,{})
+        self.assertFalse(marked)
 
     def test_mark_follows_item_and_does_not_block_the_other_columns(self):
         buyer = self.live
         c,o = entry(0,'Pelt of the Old Wolf',price=1700)
         other,boots = entry(1,'Phase Boots')
         start = Reading((o,boots,boots,boots),18300,(0,0))
-        same = replace(start,gold=16600)
+        same = replace(start,offers=(replace(o,price=0),boots,boots,boots),gold=16600)
         moved = replace(start,offers=(boots,boots,o,boots),gold=15600)
         buyer.frame.return_value = None,start
         masks = []
         def visible(a,reading,allowed):
             masks.append(tuple(allowed))
-            if len(masks) == 1:
+            if len(masks) <= 6 and allowed[0]:
                 return [c]
-            if len(masks) == 2:
+            if len(masks) == 7:
                 return [other]
             return []
         buyer.columns = visible
-        buyer.buy = Mock(side_effect=[(None,same),(None,moved)])
-        buyer.release = Mock(return_value=None)
+        def buy(a,reading,plan):
+            if plan.column.index == 1:
+                return None,moved
+            buyer.stock[plan.slots[-1]] = Held(scroll=key(o.name))
+            return None,same
+        def release(a,reading,cols,unresolved):
+            if not buyer.stock:
+                return None
+            buyer.stock.clear()
+            return None,start
+        buyer.buy = Mock(side_effect=buy)
+        buyer.release = Mock(side_effect=release)
         with (patch('autotrader.smart.inventory_offset',return_value=0),
               patch('autotrader.smart.personal_slots',return_value=frozenset())):
             buyer.run_smart([True]*4,0)
-        self.assertEqual(masks,[(True,True,True,True),(False,True,True,True),(True,True,False,True)])
-        self.assertEqual([c.args[2].column.index for c in buyer.buy.call_args_list],[0,1])
+        self.assertEqual(masks[-2:],[(False,True,True,True),(True,True,False,True)])
+        self.assertEqual([c.args[2].column.index for c in buyer.buy.call_args_list],[0,0,0,1])
         self.assertNotIn(o.name,buyer.release.call_args.args[3])
 
     def test_fills_past_four_then_releases_and_continues(self):
@@ -539,6 +611,13 @@ class LockOverlayTests(TestCase):
                 with self.assertRaisesRegex(Stop,r"яче.*\[6\]"):
                     self.crystalys_sale(**params)
                 self.assertEqual(self.buyer.menu.call_count,2)
+
+    def test_missing_paid_scroll_blocks_sale_even_when_its_name_is_known(self):
+        self.buyer.stock[9] = Held(scroll='necronomicon')
+        self.locked = self.board(set(range(1,16))-{9})
+        with self.assertRaisesRegex(Stop, r"Освободились защищённые ячейки \[9\]"):
+            self.run_release()
+        self.assertNotIn('sell', [c.args[1] for c in self.buyer.menu.call_args_list])
 
     def test_personal_or_sale_slot_change_blocks_queue(self):
         for slot in (1,5):
